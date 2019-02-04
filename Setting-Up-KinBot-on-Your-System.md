@@ -1,0 +1,25 @@
+# Setting Up KinBot on Your System
+
+## Prerequisites
+KinBot is designed to run on high-performance computing resources. 
+
+The following software should be installed to run KinBot:
+* [Pybel](https://openbabel.org/docs/dev/UseTheLibrary/PythonInstall.html), a Python distribution of OpenBabel 
+* [RDKit including Python bindings](https://www.rdkit.org/docs/Install.html) 
+* A PBS or SLURM workload manager
+* [Gaussian](http://gaussian.com/). We have tested KinBot with G09 revision D01. We are currently working on NWChem and QChem to be available with KinBot.
+* [Our fork](http://github.com/zadorlab/ase) of [ASE](https://wiki.fysik.dtu.dk/ase/). 
+
+Optionally:
+* One of these master equation solvers to calculate rate coefficients
+  * [MESS](http://tcg.cse.anl.gov/papr/codes/mess.html) 
+  * [MESMER](https://sourceforge.net/projects/mesmer/) 
+* [PESViewer](https://github.com/rubenvdvijver/PESViewer) to visualize the PES
+
+**Important**: Pybel, RDKit and ASE need to be in the Python path.
+
+## Installation 
+Download the code from https://github.com/zadorlab/KinBot and run the setup.py file:
+```
+python setup.py build
+python setup.py install
