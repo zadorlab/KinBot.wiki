@@ -43,3 +43,12 @@ This is an example input:
 | structure  | N/A  | Required if no smiles is given  | Structure of the starting well written in one vector in which each atom occupies four consecutive elements: the atom symbol followed by the x, the y and the z Cartesian coordinates of the atom.  |
 | charge  | 0  | Optional  | Charge of the PES  |
 | mult  | 0  | Required  | Multiplicity of the PES  |
+
+## Request Actions
+
+| parameter  | default  | use  | description  |
+|---|---|---|---|
+| reaction_search  | 1  | Optional  | Boolean tells whether to search for reactions  |
+| families  | [‘all’]  | Optional  | List of the reaction types to use in the reaction search. If ‘all’ is put in the list, all of the families are used. The reaction families are shown here XXXXXXXXXXXXXX.  |
+| homolytic_scissions  | 0  | Optional  | Break all single non-cyclic bonds and calculate the energies of the products which are showed on the final plots  |
+| barrier_threshold  | 0.0  | Required  | Barrier threshold energy in kcal mol<sup>-1</sup> above which barriers are neglected.  |
