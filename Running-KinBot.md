@@ -52,3 +52,14 @@ This is an example input:
 | families  | [‘all’]  | Optional  | List of the reaction types to use in the reaction search. If ‘all’ is put in the list, all of the families are used. The reaction families are shown here XXXXXXXXXXXXXX.  |
 | homolytic_scissions  | 0  | Optional  | Break all single non-cyclic bonds and calculate the energies of the products which are showed on the final plots  |
 | barrier_threshold  | 0.0  | Required  | Barrier threshold energy in kcal mol<sup>-1</sup> above which barriers are neglected.  |
+| scan_step | 30 | Optional | Number of scan points for reaction families where no geometry template is given but rather the TS is searched for via scanning the energy as a function of the bond length of two atoms
+| pes | 0 | Optional | Boolean tells whether to search for the reactions of a specific well or for the full multiwell PES
+| simultaneous_kinbot | 5 | Optional | Maximum number of simultaneous kinbot runs during a full pes search
+| high_level | 0 | Optional | Boolean to run high-level (L2) optimizations and frequency calculations, if set to 0, the low-level (L1) results are used |
+| conformer_search | 0 | Optional | Boolean tells whether to perform conformational search |
+| rotor_scan | 0 | Optional | Boolean wells whether to perform 1D hindered rotor scans |
+| nrotation | 12 | Optional | Number of energy evaluations along a 1D hindered rotor scan |
+| me | 0 | Optional | Boolean to automatically run the master equation calculations | 
+| rotation_restart | 0 | Optional | Number of hindered internal rotor calculation restarts in case a lower energy point is found along a scan |
+| max_dihed | 5 | Optional | Maximum number of diherals for which exhaustive conformation searches are done |
+| random_conf | 500 | Optional | Number of random conformers in case no exhaustive search is done |
