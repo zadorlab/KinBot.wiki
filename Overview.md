@@ -7,6 +7,7 @@ KinBot uses a combination of heuristics and optimizations. We currently support 
 * H
 * O
 * S
+* N (beta)
 
 KinBot supports the following reaction types:
 * unimolecular dissociation
