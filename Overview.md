@@ -1,6 +1,6 @@
 # Overview
 
-KinBot is a code for physical chemists, who want to explore potential energy surfaces for chemical reactions, and cast the results in a format that enables the imminent calculation of the corresponding rate coefficients using master equation solvers.
+KinBot is a code for physical chemists, who want to explore potential energy surfaces for chemical reactions, and cast the results in a format that enables the imminent calculation of the corresponding rate coefficients using master equation solvers. KinBot is mostly relevant to gas-phase chemistry for reactions appearing in combustion and atmospheric chemistry. 
 
 KinBot uses a combination of heuristics and optimizations. We currently support reactions of molecules that contain the following elements:
 * C
