@@ -63,3 +63,17 @@ This is an example input:
 | rotation_restart | 0 | Optional | Number of hindered internal rotor calculation restarts in case a lower energy point is found along a scan |
 | max_dihed | 5 | Optional | Maximum number of diherals for which exhaustive conformation searches are done |
 | random_conf | 500 | Optional | Number of random conformers in case no exhaustive search is done |
+
+## Keywords Controlling the Quantum Chemical Calculations
+
+| parameter  | default  | use  | description  |
+|---|---|---|---|
+| qc | gauss | Optional | The quantum chemistry package to use: available ones are gauss for Gaussian, NWChem and Q-Chem, but currently only Gaussian is supported. |
+| methodclass | dft | Optional | Class of methods used, other available values are mp2 or scf. Needed for the NWChem calculations. |
+| gaussian_command | g09 | Optional | Command to run Gaussian. |
+| method | b3lyp | Optional | Low-level (L1) method for reaction searches and conformational searches. | 
+| basis | 6-31G | Optional | Low-level (L1) basis set for reaction searches and conformational searches. |
+| high_level_method | M062X | Optional | High-level (L2) method for energy and frequency calculations. |
+| high_level_basis | 6-311++G(d,p) | Optional | High-level (L2) basis set for energy and frequency calculations. |
+| integral | - | Optional | Integral grid for Gaussian, which is only used for the high-level (L2) calculations. |
+
