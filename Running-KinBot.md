@@ -77,3 +77,34 @@ This is an example input:
 | high_level_basis | 6-311++G(d,p) | Optional | High-level (L2) basis set for energy and frequency calculations. |
 | integral | - | Optional | Integral grid for Gaussian, which is only used for the high-level (L2) calculations. |
 
+## Computational Environment
+| parameter  | default  | use  | description  |
+|---|---|---|---|
+|queuing|pbs|Optional|pbs or slurm|
+| scratch|/scratch/jzador|Optional|Scratch directory of the calculations|
+|username| jzador| Required| User name of the user.|
+|queue_name|medium|Required|Queue name of the calculations are submitted to.|
+|slurm_feature| knl| Optional |What comes with -C in SLURM|
+|ppn|1|Optional|Number of cores per quantum chemistry calculation, e.g., in Gaussian the number after %nprocshared.| 
+|zf| 4| Optional |Number of characters in file numbers.|
+
+## Parameters Controlling the Master Equation Calculations
+
+| parameter  | default  | use  | description  |
+|---|---|---|---|
+|me_code| mess| Optional| Which ME code to use, mess or mesmer| 
+|mess_command|mess|Optional|Command to run MESS.| 
+| TemperatureList| 1000| Optional| See MESS manual.| 
+|PressureList|760|Optional| See MESS manual.| 
+| EnergyStepOverTemperature |.2| Optional| See MESS manual| 
+|ExcessEnergyOverTemperature|30|Optional| See MESS manual.| 
+| ModelEnergyLimit| 400| Optional| See MESS manual.| 
+|CalculationMethod|direct|Optional| See MESS manual.| 
+| ChemicalEigenvalueMax| 0.2 |Optional| See MESS manual.| 
+|EnergyRelaxationFactor|200|Optional| See MESS manual.| 
+|EnergyRelaxationPower| 0.85| Optional| See MESS manual.| 
+|EnergyRelaxationExponentCutoff|12|Optional| See MESS manual.| 
+|Epsilons | 7.08,310.387| Optional| See MESS manual.| 
+|Sigmas|2.576,6.000|Optional| See MESS manual| 
+| Masses| 4.0,87.0| Optional| See MESS manual| 
+|mesmer_command|mesmer|Optional|Command to run MESMER|
