@@ -1,5 +1,7 @@
 # Running KinBot
 
+* Input and Keywords
+
 ## Input
 Make a json file (e.g. called input.json) in the directory where the calculations will be run.
 The json dictionary lists the options and parameters of the KinBot run. Note that when possible, KinBot assumes defaults.
