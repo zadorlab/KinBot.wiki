@@ -66,6 +66,11 @@ This is an example input:
 
 ## Keywords Controlling the Quantum Chemical Calculations
 
+Note the three levels:
+L1: level for exploration
+L2: level for good geometries and frequencies
+L3: level for accurate single point energies
+
 | parameter  | default  | description  | use with... |
 |---|---|---|---|
 | qc | gauss | The quantum chemistry package to use: available ones are 'gauss' for Gaussian, 'nwchem' for NWChem and 'qchem' for Q-Chem, but currently only Gaussian is supported. | |
@@ -78,6 +83,8 @@ This is an example input:
 | integral | - |  Integral grid, only used for the high-level (L2) calculations. | Gaussian |
 | irc_maxsteps | 30 | Maximum number of steps in IRC calculations. | all |
 | irc_stepsize | 20 | Step size in IRC calculations in units of 0.01 Bohr. | all |
+
+
 
 ## Computational Environment
 | parameter  | default  | description  |
