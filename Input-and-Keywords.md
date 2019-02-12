@@ -67,9 +67,9 @@ This is an example input:
 ## Keywords Controlling the Quantum Chemical Calculations
 
 Note the three levels:
-L1: level for exploration
-L2: level for good geometries and frequencies
-L3: level for accurate single point energies
+* L1: level for exploration
+* L2 = high-level: level for good geometries and frequencies
+* L3 = single-point : level for accurate electronic energies
 
 | parameter  | default  | description  | use with... |
 |---|---|---|---|
@@ -83,7 +83,38 @@ L3: level for accurate single point energies
 | integral | - |  Integral grid, only used for the high-level (L2) calculations. | Gaussian |
 | irc_maxsteps | 30 | Maximum number of steps in IRC calculations. | all |
 | irc_stepsize | 20 | Step size in IRC calculations in units of 0.01 Bohr. | all |
+| single_point_qc | molpro | Code to use for single-point (L3) energies.
+| single_point_template | '' | If not specified, the default template is used. The user can specify a path to a modified file. An example is shown below this table. | all |
+| single_point_ppn | Number of cores to run the single-point calculations on. |
+| single_point_key | MYENERGY | String to parse when searching for the energy in output. | Molpro |
 
+The systems's Molpro template:
+```
+***,{name}
+memory,1600,M
+geomtyp=xyz
+geometry={{
+{natom}
+{name}
+{geom}
+}}
+{{uhf;wf,{nelectron},1,{spin},{charge}}}
+
+basis=cc-pvdz-f12
+rhf
+CCSD(T)-F12
+
+myena(1) = energy(1)
+myenb(1) = energy(2)
+
+basis=cc-pvtz-f12
+rhf
+CCSD(T)-F12
+
+myenergy(2) = energy(1)
+myenb(2) = energy(2)
+---
+ ```
 
 
 ## Computational Environment
