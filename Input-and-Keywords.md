@@ -2,7 +2,7 @@
 
 ## Input
 Make a json file (e.g. called input.json) in the directory where the calculations will be run.
-The json dictionary lists the options and parameters of the KinBot run. Note that when possible, KinBot assumes defaults.
+The json dictionary lists the options and parameters of the KinBot run. When a default parameter value is defined, the keywords are optional. 
 
 This is an example input:
 ```
@@ -30,39 +30,39 @@ This is an example input:
 
 ## General Parameters
 
-| parameter  | default  | use  | description  |
-|---|---|---|---|
-| title  | N/A  | Required  | Title of the current KinBot run  |
-| verbose  | 0  | Optional  | Print verbose information to the log file  |
+| parameter  | default  | description  |
+|---|---|---|
+| title  | N/A  |  Title of the KinBot run. Required. |
+| verbose  | 0  | Print verbose information to the log file  |
 
 ## Reactant Information
 
-| parameter  | default  | use  | description  |
-|---|---|---|---|
-| smiles  | N/A  | Required if no structure is given  | SMILES of the starting well  |
+| parameter  | default   | description  |
+|---|---|---|
+| smiles  | N/A  | [SMILES](https://en.wikipedia.org/wiki/Simplified_molecular-input_line-entry_system) of the starting well. Required if no structure is given.   |
 | structure  | N/A  | Required if no smiles is given  | Structure of the starting well written in one vector in which each atom occupies four consecutive elements: the atom symbol followed by the x, the y and the z Cartesian coordinates of the atom.  |
-| charge  | 0  | Optional  | Charge of the PES  |
-| mult  | 0  | Required  | Multiplicity of the PES  |
+| charge  | 0  | Charge of the PES. |
+| mult  | N/A | Multiplicity of the PES. 1 is singlet, 2 is doublet, etc.  |
 
-## Request Actions
+## Request Actions Taken by KinBot
 
-| parameter  | default  | use  | description  |
-|---|---|---|---|
-| reaction_search  | 1  | Optional  | Boolean tells whether to search for reactions  |
-| families  | [‘all’]  | Optional  | List of the reaction types to use in the reaction search. If ‘all’ is put in the list, all of the families are used. The reaction families are shown here XXXXXXXXXXXXXX.  |
-| homolytic_scissions  | 0  | Optional  | Break all single non-cyclic bonds and calculate the energies of the products which are showed on the final plots  |
-| barrier_threshold  | 0.0  | Required  | Maximum electronic energy (i.e., no ZPE is included) in kcal mol<sup>-1</sup> above which barriers are neglected and the search for products is terminated. |
-| scan_step | 30 | Optional | Number of scan points for reaction families where no geometry template is given but rather the TS is searched for via scanning the energy as a function of the bond length of two atoms
-| pes | 0 | Optional | Boolean tells whether to search for the reactions of a specific well or for the full multiwell PES
-| simultaneous_kinbot | 5 | Optional | Maximum number of simultaneous kinbot runs during a full pes search
-| high_level | 0 | Optional | Boolean to run high-level (L2) optimizations and frequency calculations, if set to 0, the low-level (L1) results are used |
-| conformer_search | 0 | Optional | Boolean tells whether to perform conformational search |
-| rotor_scan | 0 | Optional | Boolean wells whether to perform 1D hindered rotor scans |
-| nrotation | 12 | Optional | Number of energy evaluations along a 1D hindered rotor scan |
-| me | 0 | Optional | Boolean to automatically run the master equation calculations | 
-| rotation_restart | 0 | Optional | Number of hindered internal rotor calculation restarts in case a lower energy point is found along a scan |
-| max_dihed | 5 | Optional | Maximum number of diherals for which exhaustive conformation searches are done |
-| random_conf | 500 | Optional | Number of random conformers in case no exhaustive search is done |
+| parameter  | default  | description  |
+|---|---|---|
+| reaction_search  | 1  | 1: search for reactions, 0: do not. |
+| families  | [‘all’]  | List of the reaction types to use in the reaction search. If ‘all’ is put in the list, all of the families are used. Otherwise it is possible to choose any number from the following list: 'intra_H_migration', 'intra_H_migration_suprafacial', 'intra_R_migration', 'intra_OH_migration', 'cpd_H_migration', 'Intra_RH_Add_Endocyclic_F', 'Intra_RH_Add_Endocyclic_R', 'Cyclic_Ether_Formation', 'Intra_RH_Add_Exocyclic_F', 'Intra_RH_Add_Exocyclic_R', 'Retro_Ene', 'Intra_R_Add_Endocyclic_F', 'Intra_R_Add_ExoTetCyclic_F', 'Intra_R_Add_Exocyclic_F', 'Korcek_step2', 'r22_cycloaddition', 'r12_cycloaddition', 'r12_insertion_R', 'r13_insertion_CO2', 'r13_insertion_ROR', 'Diels_alder_addition', 'Intra_Diels_alder_R', 'ketoenol', 'HO2_Elimination_from_PeroxyRadical', 'R_Addition_COm3_R', 'R_Addition_MultipleBond', '12_shift_S_F', '12_shift_S_R', 'R_Addition_CSm_R', 'r13_insertion_RSR'  |
+| homolytic_scissions  | 0  |  Break all single non-cyclic bonds and calculate the energies of the products which are showed on the final plots  |
+| barrier_threshold  | 100.0  | Maximum electronic energy (i.e., no ZPE is included) in kcal mol<sup>-1</sup> above which barriers are neglected and the search for products is terminated. |
+| scan_step | 30 | Number of scan points for reaction families where no geometry template is given but rather the TS is searched for via scanning the energy as a function of the bond length of two atoms
+| pes | 0 | 0: search only for the reactions of the starting well, 1: explore the full multiwell PES.
+| simultaneous_kinbot | 5 | Maximum number of simultaneous kinbot runs during a full pes search
+| high_level | 0 | 1: run high-level (L2) optimizations and frequency calculations, 0: the low-level (L1) results are used |
+| conformer_search | 0 | 1: perform conformational search, 0: do not. |
+| rotor_scan | 0 | 1: perform 1D hindered rotor scans, 0: do not. |
+| nrotation | 12 | Number of energy evaluations along a 1D hindered rotor scan. |
+| me | 0 | 1: automatically run the master equation calculations, 0: do not. | 
+| rotation_restart | 0 | Number of hindered internal rotor calculation restarts in case a lower energy point is found along a scan. |
+| max_dihed | 5 | Maximum number of diherals for which exhaustive conformation search is done. |
+| random_conf | 500 | Number of random conformers in case no exhaustive search is done. |
 
 ## Keywords Controlling the Quantum Chemical Calculations
 
