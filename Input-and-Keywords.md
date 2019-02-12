@@ -93,7 +93,7 @@ This is an example input:
 ## Parameters Controlling the Master Equation Calculations
 
 | parameter  | default  | description  | use with... |
-|---|---|---|
+|---|---|---|---|
 |me_code| mess| Name of the master equation code, 'mess' for [MESS](http://tcg.cse.anl.gov/papr/codes/mess.html) and 'mesmer' for [MESMER](https://www.chem.leeds.ac.uk/mesmer/introduction.html). | 
 |mess_command|mess|Command to run MESS.| MESS |
 | TemperatureList| 1000| See MESS manual.| MESS | 
