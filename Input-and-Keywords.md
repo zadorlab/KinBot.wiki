@@ -66,47 +66,47 @@ This is an example input:
 
 ## Keywords Controlling the Quantum Chemical Calculations
 
-| parameter  | default  | use  | description  |
+| parameter  | default  | description  | use with... |
 |---|---|---|---|
-| qc | gauss | Optional | The quantum chemistry package to use: available ones are gauss for Gaussian, NWChem and Q-Chem, but currently only Gaussian is supported. |
-| methodclass | dft | NWChem | Class of methods used, other available values are mp2 or scf. Needed for the NWChem calculations. |
-| gaussian_command | g09 | Gaussian | Command to run Gaussian. |
-| method | b3lyp | Optional | Low-level (L1) method for reaction searches and conformational searches. | 
-| basis | 6-31G | Optional | Low-level (L1) basis set for reaction searches and conformational searches. |
-| high_level_method | M062X | Optional | High-level (L2) method for energy and frequency calculations. |
-| high_level_basis | 6-311++G(d,p) | Optional | High-level (L2) basis set for energy and frequency calculations. |
-| integral | - | Gaussian | Integral grid for Gaussian, which is only used for the high-level (L2) calculations. |
-| irc_maxsteps | 30 | Optional | Maximum number of steps in IRC calculations. |
-| irc_stepsize | 20 | Optional | Step size in IRC calculations in units of 0.01 Bohr. |
+| qc | gauss | The quantum chemistry package to use: available ones are 'gauss' for Gaussian, 'nwchem' for NWChem and 'qchem' for Q-Chem, but currently only Gaussian is supported. | |
+| methodclass | dft |  Class of methods used, other available values are mp2 or scf.  | NWChem |
+| gaussian_command | g09 | Command to run Gaussian. | Gaussian | 
+| method | b3lyp |  Low-level (L1) method for reaction searches and conformational searches. | all |
+| basis | 6-31G | Low-level (L1) basis set for reaction searches and conformational searches. | all | 
+| high_level_method | M062X |  High-level (L2) method for energy and frequency calculations. | all | 
+| high_level_basis | 6-311++G(d,p) | High-level (L2) basis set for energy and frequency calculations. | all | 
+| integral | - |  Integral grid, only used for the high-level (L2) calculations. | Gaussian |
+| irc_maxsteps | 30 | Maximum number of steps in IRC calculations. | all |
+| irc_stepsize | 20 | Step size in IRC calculations in units of 0.01 Bohr. | all |
 
 ## Computational Environment
-| parameter  | default  | use  | description  |
-|---|---|---|---|
-|queuing|pbs|Optional|pbs or slurm|
-| scratch|/scratch/jzador|Optional|Scratch directory of the calculations|
-|username| jzador| Required| User name of the user.|
-|queue_name|medium|Required|Queue name of the calculations are submitted to.|
-|slurm_feature| knl| Optional |What comes with -C in SLURM|
-|ppn|1|Optional|Number of cores per quantum chemistry calculation, e.g., in Gaussian the number after %nprocshared.| 
-|zf| 4| Optional |Number of characters in file numbers.|
+| parameter  | default  | description  |
+|---|---|---|
+|queuing|pbs| 'pbs' or 'slurm'|
+| scratch|/scratch/jzador|Scratch directory of the calculations|
+|username| jzador| User name, required.|
+|queue_name|medium|Queue name where the calculations are submitted to.|
+|slurm_feature| knl| The key after -C in SLURM|
+|ppn|1|Number of cores per quantum chemistry calculation, e.g., in Gaussian the number after %nprocshared.| 
+|zf| 4| Number of characters in file numbers.|
 
 ## Parameters Controlling the Master Equation Calculations
 
-| parameter  | default  | use  | description  |
-|---|---|---|---|
-|me_code| mess| Optional| Which ME code to use, mess or mesmer| 
-|mess_command|mess|Optional|Command to run MESS.| 
-| TemperatureList| 1000| Optional| See MESS manual.| 
-|PressureList|760|Optional| See MESS manual.| 
-| EnergyStepOverTemperature |.2| Optional| See MESS manual| 
-|ExcessEnergyOverTemperature|30|Optional| See MESS manual.| 
-| ModelEnergyLimit| 400| Optional| See MESS manual.| 
-|CalculationMethod|direct|Optional| See MESS manual.| 
-| ChemicalEigenvalueMax| 0.2 |Optional| See MESS manual.| 
-|EnergyRelaxationFactor|200|Optional| See MESS manual.| 
-|EnergyRelaxationPower| 0.85| Optional| See MESS manual.| 
-|EnergyRelaxationExponentCutoff|12|Optional| See MESS manual.| 
-|Epsilons | 7.08,310.387| Optional| See MESS manual.| 
-|Sigmas|2.576,6.000|Optional| See MESS manual| 
-| Masses| 4.0,87.0| Optional| See MESS manual| 
-|mesmer_command|mesmer|Optional|Command to run MESMER|
+| parameter  | default  | description  | use with... |
+|---|---|---|
+|me_code| mess| Name of the master equation code, 'mess' for [MESS](http://tcg.cse.anl.gov/papr/codes/mess.html) and 'mesmer' for [MESMER](https://www.chem.leeds.ac.uk/mesmer/introduction.html). | 
+|mess_command|mess|Command to run MESS.| MESS |
+| TemperatureList| 1000| See MESS manual.| MESS | 
+|PressureList|760| See MESS manual.| MESS |MESS |
+| EnergyStepOverTemperature |.2|  See MESS manual| MESS |
+|ExcessEnergyOverTemperature|30| See MESS manual.| MESS |
+| ModelEnergyLimit| 400|  See MESS manual.| MESS |
+|CalculationMethod|direct| See MESS manual.| MESS |
+| ChemicalEigenvalueMax| 0.2 |See MESS manual.| MESS |
+|EnergyRelaxationFactor|200| See MESS manual.| MESS |
+|EnergyRelaxationPower| 0.85| See MESS manual.| MESS |
+|EnergyRelaxationExponentCutoff|12| See MESS manual.| MESS |
+|Epsilons | 7.08,310.387|  See MESS manual.| MESS |
+|Sigmas|2.576,6.000| See MESS manual| MESS |
+| Masses| 4.0,87.0|  See MESS manual| MESS |
+|mesmer_command|mesmer|Command to run MESMER| MESMER |
