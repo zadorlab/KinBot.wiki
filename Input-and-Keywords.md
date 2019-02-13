@@ -88,7 +88,7 @@ Note the three levels:
 | single_point_ppn | Number of cores to run the single-point calculations on. |
 | single_point_key | MYENERGY | String to parse when searching for the energy in output. | Molpro |
 
-The systems's Molpro template:
+KinBot's internal Molpro template:
 ```
 ***,{name}
 memory,1600,M
