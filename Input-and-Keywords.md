@@ -144,7 +144,7 @@ myenb(2) = energy(2)
 |EnergyRelaxationFactor|200| See MESS manual.| MESS |
 |EnergyRelaxationPower| 0.85| See MESS manual.| MESS |
 |EnergyRelaxationExponentCutoff|12| See MESS manual.| MESS |
-|Epsilons | 7.08,310.387|  See MESS manual.| MESS |
-|Sigmas|2.576,6.000| See MESS manual| MESS |
-| Masses| 4.0,87.0|  See MESS manual| MESS |
+|Epsilons | 7.08, 310.387|  See MESS manual.| MESS |
+|Sigmas|2.576, 6.000| See MESS manual| MESS |
+| Masses| 4.0, 87.0|  See MESS manual| MESS |
 |mesmer_command|mesmer|Command to run MESMER| MESMER |
