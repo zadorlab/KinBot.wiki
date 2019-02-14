@@ -1,8 +1,8 @@
 # Input and Keywords
 
 ## Input
-Make a json file (e.g. called input.json) in the directory where the calculations will be run.
-The json dictionary lists the options and parameters of the KinBot run. When a default parameter value is defined, the keywords are optional. 
+The main input is a json file (e.g. called input.json) in the directory where the calculations will be run.
+The json dictionary lists the options and parameters of the KinBot run. When a default parameter value is defined, the keywords are optional. All keywords are case-sensitive.
 
 This is an example input:
 ```
@@ -49,7 +49,7 @@ This is an example input:
 | parameter  | default  | description  |
 |---|---|---|
 | reaction_search  | 1  | 1: search for reactions, 0: do not. |
-| families  | [‘all’]  | List of the reaction types to use in the reaction search. If ‘all’ is put in the list, all of the families are used. Otherwise it is possible to choose any number from the following list: 'intra_H_migration', 'intra_H_migration_suprafacial', 'intra_R_migration', 'intra_OH_migration', 'cpd_H_migration', 'Intra_RH_Add_Endocyclic_F', 'Intra_RH_Add_Endocyclic_R', 'Cyclic_Ether_Formation', 'Intra_RH_Add_Exocyclic_F', 'Intra_RH_Add_Exocyclic_R', 'Retro_Ene', 'Intra_R_Add_Endocyclic_F', 'Intra_R_Add_ExoTetCyclic_F', 'Intra_R_Add_Exocyclic_F', 'Korcek_step2', 'r22_cycloaddition', 'r12_cycloaddition', 'r12_insertion_R', 'r13_insertion_CO2', 'r13_insertion_ROR', 'Diels_alder_addition', 'Intra_Diels_alder_R', 'ketoenol', 'HO2_Elimination_from_PeroxyRadical', 'R_Addition_COm3_R', 'R_Addition_MultipleBond', '12_shift_S_F', '12_shift_S_R', 'R_Addition_CSm_R', 'r13_insertion_RSR'  |
+| families  | [‘all’]  | List of the reaction types to use in the reaction search. If ‘all’ is put in the list, all of the families are used. Otherwise it is possible to choose any number from the list underneath this section. |
 | homolytic_scissions  | 0  |  Break all single non-cyclic bonds and calculate the energies of the products which are showed on the final plots  |
 | barrier_threshold  | 100.0  | Maximum electronic energy (i.e., no ZPE is included) in kcal mol<sup>-1</sup> above which barriers are neglected and the search for products is terminated. |
 | scan_step | 30 | Number of scan points for reaction families where no geometry template is given but rather the TS is searched for via scanning the energy as a function of the bond length of two atoms
@@ -63,6 +63,38 @@ This is an example input:
 | rotation_restart | 0 | Number of hindered internal rotor calculation restarts in case a lower energy point is found along a scan. |
 | max_dihed | 5 | Maximum number of diherals for which exhaustive conformation search is done. |
 | random_conf | 500 | Number of random conformers in case no exhaustive search is done. |
+
+Reaction types:
+* 'intra_H_migration'
+* 'intra_H_migration_suprafacial'
+* 'intra_R_migration'
+* 'intra_OH_migration'
+* 'cpd_H_migration'
+* 'Intra_RH_Add_Endocyclic_F'
+* 'Intra_RH_Add_Endocyclic_R'
+* 'Cyclic_Ether_Formation'
+* 'Intra_RH_Add_Exocyclic_F'
+* 'Intra_RH_Add_Exocyclic_R'
+* 'Retro_Ene'
+* 'Intra_R_Add_Endocyclic_F'
+* 'Intra_R_Add_ExoTetCyclic_F'
+* 'Intra_R_Add_Exocyclic_F'
+* 'Korcek_step2'
+* 'r22_cycloaddition'
+* 'r12_cycloaddition'
+* 'r12_insertion_R'
+* 'r13_insertion_CO2'
+* 'r13_insertion_ROR'
+* 'Diels_alder_addition'
+* 'Intra_Diels_alder_R'
+* 'ketoenol'
+* 'HO2_Elimination_from_PeroxyRadical'
+* 'R_Addition_COm3_R'
+* 'R_Addition_MultipleBond'
+* '12_shift_S_F'
+* '12_shift_S_R'
+* 'R_Addition_CSm_R'
+* 'r13_insertion_RSR'
 
 ## Keywords Controlling the Quantum Chemical Calculations
 
