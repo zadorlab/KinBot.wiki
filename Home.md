@@ -7,3 +7,4 @@
 * [Reference](https://github.com/zadorlab/KinBot/wiki/Reference)
 * [Running KinBot](https://github.com/zadorlab/KinBot/wiki/Running-KinBot)
 * [Output](https://github.com/zadorlab/KinBot/wiki/Output)
+* [KinBot file structure](https://github.com/zadorlab/KinBot/wiki/KinBot-file-structure)
