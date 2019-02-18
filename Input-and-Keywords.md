@@ -107,7 +107,7 @@ Note the three levels:
 |---|---|---|---|
 | qc | gauss | The quantum chemistry package to use: available ones are 'gauss' for Gaussian, 'nwchem' for NWChem and 'qchem' for Q-Chem, but currently only Gaussian is supported. | |
 | methodclass | dft |  Class of methods used, other available values are mp2 or scf.  | NWChem |
-| qc_command | g09 | Command to run the quantum chemistry code. | all | 
+| gaussian_command | g09 | Command to run the quantum chemistry code. | all - soon will be changed to qc_command | 
 | method | b3lyp |  Low-level (L1) method for reaction searches and conformational searches. | all |
 | basis | 6-31G | Low-level (L1) basis set for reaction searches and conformational searches. | all | 
 | high_level_method | M062X |  High-level (L2) method for energy and frequency calculations. | all | 
