@@ -156,7 +156,7 @@ myenb(2) = energy(2)
 | scratch|/scratch/jzador|Scratch directory of the calculations|
 |username| jzador| User name, required.|
 |queue_name|medium|Queue name where the calculations are submitted to.|
-|slurm_feature| knl| The key after -C in SLURM|
+|slurm_feature| ''| The key after -C in SLURM|
 |ppn|1|Number of cores per quantum chemistry calculation, e.g., in Gaussian the number after %nprocshared.| 
 |zf| 4| Number of characters in file numbers.|
 
