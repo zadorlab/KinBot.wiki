@@ -1,5 +1,13 @@
 # Input and Keywords
 
+* [General Parameters](##general-parameters)
+* [Reactant Information](#reactant-information)
+* [Request Actions Taken by KinBot](#request-actions-taken-by-kinbot)
+* [Keywords Controlling the Quantum Chemical Calculations](#keywords-controlling-the-quantum-chemical-calculations)
+* [Computational Environment](#computational-environment)
+* [Parameters Controlling the Master Equation Calculations](#parameters-controlling-the-master-equation-calculations)
+
+
 ## Input
 The main input is a json file (e.g. called input.json) in the directory where the calculations will be run.
 The json dictionary lists the options and parameters of the KinBot run. When a default parameter value is defined, the keywords are optional. All keywords are case-sensitive.
