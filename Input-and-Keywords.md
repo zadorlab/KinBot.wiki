@@ -156,9 +156,39 @@ myenb(2) = energy(2)
 | scratch|/scratch/jzador|Scratch directory of the calculations|
 |username| jzador| User name, required.|
 |queue_name|medium|Queue name where the calculations are submitted to.|
+|queue_template| '' | The user can supply a queue submission script. For details see below this table.|
 |slurm_feature| ''| The SLURM feature defined after the -C, see [here](https://slurm.schedmd.com/sbatch.html).|
 |ppn|1|Number of cores per quantum chemistry calculation, e.g., in Gaussian the number after %nprocshared.| 
 |zf| 4| Number of characters in file numbers.|
+
+For the queuing system it is often necessary to include system-specific commands in the job submission script. To have maximum flexibility, KinBot allows the user to define her or his own script. The default template in KinBot for PBS is the following:
+
+```
+#! /bin/bash -f
+#PBS -N {name}
+#PBS -l nodes=1:ppn={ppn}
+#PBS -q {queue_name}
+#PBS -o {dir}/$PBS_JOBNAME.stdout
+#PBS -e {dir}/$PBS_JOBNAME.err
+#PBS -m n
+```
+
+while it is the following for SLURM:
+```
+#! /bin/bash -f
+
+#SBATCH -N 1
+#SBATCH -c {ppn}
+#SBATCH -q {queue_name}
+#SBATCH -o {dir}/{name}.stdout
+#SBATCH -e {dir}/{name}.err
+{slurm_feature}
+```
+
+The user can supply a file placed in the same directory as the input file, which will be used instead of the above defaults ('queue_template' keyword). When providing custom templates, it is important to use these original templates and add the necessary lines to them, i.e., do not delete any of the original lines. If a certain line is creating some problems on the given system, it should be commented out. Useful to remember:
+* a line beginning with # is a comment, while a line beginning with #PBS or #SBATCH is a directive.
+* executable statements in the template are not allowed
+ 
 
 ## Parameters Controlling the Master Equation Calculations
 
