@@ -23,3 +23,11 @@ Download the code from https://github.com/zadorlab/KinBot and run the setup.py f
 ```
 python setup.py build
 python setup.py install
+```
+
+Alternatively, you can also install the latest stable version (which might be slightly behind compared to what is on GitHub) using conda:
+
+```
+conda install -c rdkit -c openbabel -zadorlab kinbot
+```
+
