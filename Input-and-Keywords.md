@@ -113,20 +113,20 @@ Note the three levels:
 
 | parameter  | default  | description  | use with... |
 |---|---|---|---|
-| qc | gauss | The quantum chemistry package to use: available ones are 'gauss' for Gaussian, 'nwchem' for NWChem and 'qchem' for Q-Chem, but currently only Gaussian is supported. | |
-| methodclass | dft |  Class of methods used, other available values are mp2 or scf.  | NWChem |
-| qc_command | g09 | Command to run the quantum chemistry code. | all | 
-| method | b3lyp |  Low-level (L1) method for reaction searches and conformational searches. | all |
-| basis | 6-31G | Low-level (L1) basis set for reaction searches and conformational searches. | all | 
-| high_level_method | M062X |  High-level (L2) method for energy and frequency calculations. | all | 
-| high_level_basis | 6-311++G(d,p) | High-level (L2) basis set for energy and frequency calculations. | all | 
-| integral | - |  Integral grid, only used for the high-level (L2) calculations. | Gaussian |
-| irc_maxsteps | 30 | Maximum number of steps in IRC calculations. | all |
-| irc_stepsize | 20 | Step size in IRC calculations in units of 0.01 Bohr. | all |
-| single_point_qc | molpro | Code to use for single-point (L3) energies.
-| single_point_template | '' | If not specified, the default template is used. The user can specify a path to a modified file. An example is shown below this table. | all |
-| single_point_ppn | 1 | Number of cores to run the single-point calculations on. | all |
-| single_point_key | MYENERGY | String to parse when searching for the energy in output. | Molpro |
+| `qc` | gauss | The quantum chemistry package to use: available ones are 'gauss' for Gaussian, 'nwchem' for NWChem and 'qchem' for Q-Chem, but currently only Gaussian is supported. | |
+| `methodclass` | dft |  Class of methods used, other available values are mp2 or scf.  | NWChem |
+| `qc_command` | g09 | Command to run the quantum chemistry code. | all | 
+| `method` | b3lyp |  Low-level (L1) method for reaction searches and conformational searches. | all |
+| `basis` | 6-31G | Low-level (L1) basis set for reaction searches and conformational searches. | all | 
+| `high_level_method` | M062X |  High-level (L2) method for energy and frequency calculations. | all | 
+| `high_level_basis` | 6-311++G(d,p) | High-level (L2) basis set for energy and frequency calculations. | all | 
+| `integral` | - |  Integral grid, only used for the high-level (L2) calculations. | Gaussian |
+| `irc_maxsteps` | 30 | Maximum number of steps in IRC calculations. | all |
+| `irc_stepsize` | 20 | Step size in IRC calculations in units of 0.01 Bohr. | all |
+| `single_point_qc` | molpro | Code to use for single-point (L3) energies.
+| `single_point_template` | '' | If not specified, the default template is used. The user can specify a path to a modified file. An example is shown below this table. | all |
+| `single_point_ppn` | 1 | Number of cores to run the single-point calculations on. | all |
+| `single_point_key` | MYENERGY | String to parse when searching for the energy in output. | Molpro |
 
 KinBot's internal Molpro template:
 ```
@@ -160,16 +160,16 @@ myenb(2) = energy(2)
 ## Computational Environment
 | parameter  | default  | description  |
 |---|---|---|
-|queuing|pbs| 'pbs' or 'slurm'|
-| scratch|/scratch/jzador|Scratch directory of the calculations|
-|username| jzador| User name, required.|
-|queue_name|medium|Queue name where the calculations are submitted to.|
-|queue_template| '' | The user can supply a queue submission script. For details see below this table.|
-|slurm_feature| ''| The SLURM feature defined after the -C, see [here](https://slurm.schedmd.com/sbatch.html).|
-|ppn|1|Number of cores per quantum chemistry calculation, e.g., in Gaussian the number after %nprocshared.| 
-|zf| 4| Number of characters in file numbers.|
+|`queuing`|pbs| 'pbs' or 'slurm'|
+| `scratch`|/scratch/jzador|Scratch directory of the calculations|
+|`username`| jzador| User name, required.|
+|`queue_name`|medium|Queue name where the calculations are submitted to.|
+|`queue_template`| '' | The user can supply a queue submission script. For details see below this table.|
+|`slurm_feature`| ''| The SLURM feature defined after the -C, see [here](https://slurm.schedmd.com/sbatch.html).|
+|`ppn`|1|Number of cores per quantum chemistry calculation, e.g., in Gaussian the number after %nprocshared.| 
+|`zf`| 4| Number of characters in file numbers.|
 
-For the queuing system it is often necessary to include system-specific commands in the job submission script. To have maximum flexibility, KinBot allows the user to define her or his own script. The default template in KinBot for PBS is the following:
+For the queuing system it is often necessary to include system-specific commands in the job submission script. Importantly, when using KinBot in a conda environment, one also has to modify the script to allow the activation and deactivation on the given nodes. To have maximum flexibility, KinBot allows the user to define her or his own script, which overwrites the default. The default template in KinBot for PBS is the following:
 
 ```
 #! /bin/bash -f
@@ -193,34 +193,32 @@ while it is the following for SLURM:
 {slurm_feature}
 ```
 
-The user can supply a file placed in the same directory as the input file, which will be used instead of the above defaults ('queue_template' keyword). When providing custom templates, it is important to use these original templates and add the necessary lines to them, i.e., do not delete any of the original lines. If a certain line is creating some problems on the given system, it should be commented out. Useful to remember:
-* a line beginning with # is a comment, while a line beginning with #PBS or #SBATCH is a directive.
-* executable statements in the template are not allowed
+The user can supply a file placed in the same directory as the input file, which will be used instead of the above defaults (see `queue_template` keyword). When providing custom templates, it is important to use these original templates and add the necessary lines to them, i.e., do not delete any of the original lines. If a certain line is creating some problems on the given system, it should be commented out rather than deleted. Useful to remember:
+* A line beginning with # is a comment, while a line beginning with #PBS or #SBATCH is a directive.
 * Substitutions can be used on other lines, but no additional substitutions are allowed. Everything else has to be hardwired. The substitution keys are:
   * {ppn} = 'ppn' keyword's value
   * {name} = name of the job, as generated by KinBot
   * {dir} = the directory as determined by KinBot
   * {queue_name} = the 'queue_name' keyword's value
   * {slurm_feature} = the 'slurm_feature' keyword's value
- 
 
 ## Parameters Controlling the Master Equation Calculations
 
 | parameter  | default  | description  | use with... |
 |---|---|---|---|
-|me_code| mess| Name of the master equation code, 'mess' for [MESS](http://tcg.cse.anl.gov/papr/codes/mess.html) and 'mesmer' for [MESMER](https://www.chem.leeds.ac.uk/mesmer/introduction.html). | 
-|mess_command|mess|Command to run MESS.| MESS |
-| TemperatureList| 1000| See MESS manual.| MESS | 
-|PressureList|760| See MESS manual.| MESS |MESS |
-| EnergyStepOverTemperature |.2|  See MESS manual| MESS |
-|ExcessEnergyOverTemperature|30| See MESS manual.| MESS |
-| ModelEnergyLimit| 400|  See MESS manual.| MESS |
-|CalculationMethod|direct| See MESS manual.| MESS |
-| ChemicalEigenvalueMax| 0.2 |See MESS manual.| MESS |
-|EnergyRelaxationFactor|200| See MESS manual.| MESS |
-|EnergyRelaxationPower| 0.85| See MESS manual.| MESS |
-|EnergyRelaxationExponentCutoff|12| See MESS manual.| MESS |
-|Epsilons | 7.08, 310.387|  See MESS manual.| MESS |
-|Sigmas|2.576, 6.000| See MESS manual| MESS |
-| Masses| 4.0, 87.0|  See MESS manual| MESS |
-|mesmer_command|mesmer|Command to run MESMER| MESMER |
+|`me_code`| mess| Name of the master equation code, `mess` for [MESS](http://tcg.cse.anl.gov/papr/codes/mess.html) and `mesmer` for [MESMER](https://www.chem.leeds.ac.uk/mesmer/introduction.html). | 
+|`mess_command`|mess|Command to run MESS.| MESS |
+|`TemperatureList`| 1000| See MESS manual.| MESS | 
+|`PressureList`|760| See MESS manual.| MESS |MESS |
+|`EnergyStepOverTemperature`|.2|  See MESS manual| MESS |
+|`ExcessEnergyOverTemperature`|30| See MESS manual.| MESS |
+|`ModelEnergyLimit`| 400|  See MESS manual.| MESS |
+|`CalculationMethod`|direct| See MESS manual.| MESS |
+|`ChemicalEigenvalueMax`| 0.2 |See MESS manual.| MESS |
+|`EnergyRelaxationFactor`|200| See MESS manual.| MESS |
+|`EnergyRelaxationPower`| 0.85| See MESS manual.| MESS |
+|`EnergyRelaxationExponentCutoff`|12| See MESS manual.| MESS |
+|`Epsilons`| 7.08, 310.387|  See MESS manual.| MESS |
+|`Sigmas`|2.576, 6.000| See MESS manual| MESS |
+|`Masses`| 4.0, 87.0|  See MESS manual| MESS |
+|`mesmer_command`|mesmer|Command to run MESMER| MESMER |
