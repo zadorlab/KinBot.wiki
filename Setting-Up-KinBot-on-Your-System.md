@@ -25,9 +25,10 @@ python setup.py build
 python setup.py install
 ```
 
-Alternatively, you can also install the latest stable version (which might be slightly behind compared to what is on GitHub) using conda:
+Alternatively, you can also install the latest stable version (which might be slightly behind compared to what is on GitHub) using conda, the below example is for Python 2.7 (we are working on Python 3.7 compatibility):
 
 ```
-conda install -c rdkit -c openbabel -c zadorlab kinbot
+conda install -c zadorlab ase python=2.7
+conda install -c rdkit -c openbabel -c zadorlab kinbot python=2.7
 ```
-
+It is advised to install this into a dedicated environment. Also, please modify the `queue_template` keyword and add a custom file to activate the conda environment when the jobs are submitted to the queue. More information about this is [here](https://github.com/zadorlab/KinBot/wiki/Input-and-Keywords#computational-environment).
