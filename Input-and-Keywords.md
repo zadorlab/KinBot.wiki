@@ -164,7 +164,7 @@ myenb(2) = energy(2)
 | `scratch`|/scratch/jzador|Scratch directory of the calculations|
 |`username`| jzador| User name, required.|
 |`queue_name`|medium|Queue name where the calculations are submitted to.|
-|`queue_template`| '' | The user can supply a queue submission script. For details see below this table.|
+|`queue_template`| '' | The user can supply a queue submission script. The parameter is the name of the file. For details see below this table.|
 |`slurm_feature`| ''| The SLURM feature defined after the -C, see [here](https://slurm.schedmd.com/sbatch.html).|
 |`ppn`|1|Number of cores per quantum chemistry calculation, e.g., in Gaussian the number after %nprocshared.| 
 |`zf`| 4| Number of characters in file numbers.|
