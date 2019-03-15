@@ -25,7 +25,7 @@ python setup.py build
 python setup.py install
 ```
 
-Alternatively, you can also install the latest stable version (which might be slightly behind compared to what is on GitHub) using conda, the below example is for Python 2.7 (we are working on Python 3.7 compatibility):
+Alternatively, you can also install the latest stable version (which might be slightly behind compared to what is on GitHub) using conda, the below example is for Python 2.7 (we are working on Python 3.6 compatibility):
 
 ```
 conda install -c zadorlab ase python=2.7
