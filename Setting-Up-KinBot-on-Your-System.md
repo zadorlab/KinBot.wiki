@@ -7,7 +7,7 @@ The following software should be installed to run KinBot:
 * [Pybel](https://openbabel.org/docs/dev/UseTheLibrary/PythonInstall.html), a Python distribution of OpenBabel 
 * [RDKit including Python bindings](https://www.rdkit.org/docs/Install.html) 
 * A PBS or SLURM workload manager
-* [Gaussian](http://gaussian.com/). We have tested KinBot with G09 revision D01. We are currently working on NWChem and QChem to be available with KinBot.
+* [Gaussian](http://gaussian.com/). We have tested KinBot with G09 revision D01 (note that besides Gaussian on the compute nodes its `formchk` utility needs to be available on the head node where KinBot is running). We are currently working on NWChem and QChem to be available with KinBot.
 * [Our fork](http://github.com/zadorlab/ase) of [ASE](https://wiki.fysik.dtu.dk/ase/). 
 
 Optionally:
