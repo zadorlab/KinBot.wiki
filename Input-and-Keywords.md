@@ -118,6 +118,7 @@ Note the three levels:
 | `qc_command` | g09 | Command to run the quantum chemistry code. | all | 
 | `method` | b3lyp |  Low-level (L1) method for reaction searches and conformational searches. | all |
 | `basis` | 6-31G | Low-level (L1) basis set for reaction searches and conformational searches. | all | 
+| `calcall_ts` | 0 | 1: Use CalcAll in the final optimization of saddle points at the L1 level. 0: do not |
 | `high_level_method` | M062X |  High-level (L2) method for energy and frequency calculations. | all | 
 | `high_level_basis` | 6-311++G(d,p) | High-level (L2) basis set for energy and frequency calculations. | all | 
 | `integral` | - |  Integral grid, only used for the high-level (L2) calculations. | Gaussian |
