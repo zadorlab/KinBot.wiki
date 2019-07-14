@@ -169,6 +169,7 @@ myenb(2) = energy(2)
 |`slurm_feature`| ''| The SLURM feature defined after the -C, see [here](https://slurm.schedmd.com/sbatch.html).|
 |`ppn`|1|Number of cores per quantum chemistry calculation, e.g., in Gaussian the number after %nprocshared.| 
 |`zf`| 4| Number of characters in file numbers.|
+|`delete_intermediate_files`| 0| Delete `chk`, `py` and `ase` files. Can be useful is disk space is limited.|
 
 For the queuing system it is often necessary to include system-specific commands in the job submission script. Importantly, when using KinBot in a conda environment, one also has to modify the script to allow the activation and deactivation on the given nodes. To have maximum flexibility, KinBot allows the user to define her or his own script, which overwrites the default. The default template in KinBot for PBS is the following:
 
