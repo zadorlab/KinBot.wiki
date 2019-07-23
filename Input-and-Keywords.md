@@ -170,6 +170,7 @@ myenb(2) = energy(2)
 |`ppn`|1|Number of cores per quantum chemistry calculation, e.g., in Gaussian the number after %nprocshared.| 
 |`zf`| 4| Number of characters in file numbers.|
 |`delete_intermediate_files`| 0| Delete `chk`, `py` and `pbs` or `sbatch` files. Can be useful is disk space is limited.|
+|`queue_job_limit`| -1 | If set to a positive number, no more than `queue_job_limit` jobs from use `username` are submitted to the queue. This counts jobs from other KinBot jobs or any other application from the user. The wait time is incremented in 30 s intervals.|
 
 For the queuing system it is often necessary to include system-specific commands in the job submission script. Importantly, when using KinBot in a conda environment, one also has to modify the script to allow the activation and deactivation on the given nodes. To have maximum flexibility, KinBot allows the user to define her or his own script, which overwrites the default. The default template in KinBot for PBS is the following:
 
