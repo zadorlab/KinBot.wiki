@@ -74,14 +74,88 @@ This is an example input:
 
 Reaction types:
 * `intra_H_migration`
+        
+        This is an RMG class.
+
+        H-R~~~~~~~R* <==> R*~~~~~~~R-H
+
+        Find all unique cases for ring sizes between 3 and 9. Works in both directions.
+        H is moved to
+        * radical site
+        * multiple bond
+        * lone pair
+
 * `intra_H_migration_suprafacial`
+
+        This is a special case of H migration reactions over a double bond 
+        (keto-enol type) that proceeds through a suprafacial instead of the
+        common antrafacial TS.
+
 * `intra_R_migration`
+
+        This is an class that covers several RMG classes.
+        
+        R cannot be an H, this is already taken care of in the intra_H_migration
+        
+        currently it moves atoms to radical sites only
+
+
 * `intra_OH_migration`
+
+        This is an RMG class.
+
+        R*~~~~~~~O-OH <==> HOR~~~~~~~O*
+
+        Find all unique cases for ring sizes between 3 and 9. 
+
 * `cpd_H_migration`
+
+        This is an RMG class.
+
+        H-C1-C=C-C=C-1 <==> C1=C-C=C-C(-H)-1
+
 * `Intra_RH_Add_Endocyclic_F`
+
+        This is an RMG class.
+
+                                  H
+                                  | 
+        H-R~~~~~~~R=R ==> R~~~~~~~R-R
+                          |         |
+                           ---------
+
+        Find all unique cases for ring sizes between 3 and 9. This is for the forward direction.
+
 * `Intra_RH_Add_Endocyclic_R`
+
+        This is an RMG class.
+
+                H
+                | 
+        R~~~~~~~R-R ==> H-R~~~~~~~R=R
+        |         |
+         ---------
+
+        Find all unique cases for ring sizes between 3 and 9. This is for the reverse direction.
+
 * `Cyclic_Ether_Formation`
+
+        This is an RMG class.
+
+        R*~~~~~~~O-OR ==> R~~~~~~~O + OR
+                          |_______|
+
+        Find all unique cases for ring sizes between 3 and 9. The OR groups are not counted in the cycle size but have to be there.
+        Only the forward direction is included.
+
 * `Intra_RH_Add_Exocyclic_F`
+
+        This is an RMG class.
+
+        *R~~~~~~~~R=R ==> R~~~~~~~~R*-R
+                          |___________|
+
+
 * `Intra_RH_Add_Exocyclic_R`
 * `Retro_Ene`
 * `Intra_R_Add_Endocyclic_F`
