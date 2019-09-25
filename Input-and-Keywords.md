@@ -103,6 +103,7 @@ Reaction types:
 * `12_shift_S_R`
 * `R_Addition_CSm_R`
 * `r13_insertion_RSR`
+* `beta_delta`
 
 ## Keywords Controlling the Quantum Chemical Calculations
 
