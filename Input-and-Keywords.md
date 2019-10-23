@@ -58,6 +58,7 @@ This is an example input:
 |---|---|---|
 | `reaction_search`  | 1  | 1: search for reactions, 0: do not. |
 | `families`  | [‘all’]  | List of the reaction types to use in the reaction search. If ‘all’ is put in the list, all of the families are used. Otherwise it is possible to choose any number from the list underneath this section. |
+| `skip_chemids` | [‘none’] | List of chemids to skip KinBot runs of during PES calculations. If 'none' (default) is put in the list then all of the chemids generated during a PES calculation for KinBot runs will be submitted. Otherwise it is possible to list chemids for which no KinBot calculations should be done underneath this section. |
 | `homolytic_scissions`  | 0  |  Break all single non-cyclic bonds and calculate the energies of the products which are showed on the final plots  |
 | `barrier_threshold`  | 100.0  | Maximum electronic energy (i.e., no ZPE is included) in kcal mol<sup>-1</sup> above which barriers are neglected and the search for products is terminated. |
 | `scan_step` | 30 | Number of scan points for reaction families where no geometry template is given but rather the TS is searched for via scanning the energy as a function of the bond length of two atoms
