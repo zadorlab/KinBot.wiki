@@ -61,6 +61,9 @@ This is an example input:
 | `families`  | [‘all’]  | List of the reaction types to use in the reaction search. If ‘all’ is put in the list, all of the families are used. Otherwise it is possible to choose any number from the list underneath this section. |
 | `skip_chemids` | [‘none’] | List of chemids to skip KinBot runs of during PES calculations. If 'none' (default) is put in the list then all of the chemids generated during a PES calculation for KinBot runs will be submitted. Otherwise it is possible to list chemids for which no KinBot calculations should be done underneath this section. |
 | `homolytic_scissions`  | 0  |  Break all single non-cyclic bonds and calculate the energies of the products which are showed on the final plots  |
+| `specific_reactions`  | 0  |  Search for specific reaction in which user defined bonds are broken or formed based on the 'break_bonds' and 'form_bonds' parameters below. Feature is in testing/development. |
+| `break_bonds`  | []  | Bond between atoms listed will be broken. (ex: [2,5] breaks the bond between atoms 2 and 5.) Atom numbering begins at index 0. |
+| `form_bonds`  | []  | Bond between atoms listed will be formed. (ex: [3,4] forms the bond between atoms 3 and 4.) Atom numbering begins at index 0.
 | `barrier_threshold`  | 100.0  | Maximum electronic energy (i.e., no ZPE is included) in kcal mol<sup>-1</sup> above which barriers are neglected and the search for products is terminated. |
 | `scan_step` | 30 | Number of scan points for reaction families where no geometry template is given but rather the TS is searched for via scanning the energy as a function of the bond length of two atoms
 | `pes` | 0 | 0: search only for the reactions of the starting well, 1: explore the full multiwell PES.
