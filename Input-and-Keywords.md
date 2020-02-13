@@ -70,7 +70,7 @@ This is an example input:
 | `rotor_scan` | 0 | 1: perform 1D hindered rotor scans, 0: do not. |
 | `nrotation` | 12 | Number of energy evaluations along a 1D hindered rotor scan. |
 | `me` | 0 | 1: automatically run the master equation calculations, 0: do not. | 
-| `rotation_restart` | 0 | Number of hindered internal rotor calculation restarts in case a lower energy point is found along a scan. |
+| `rotation_restart` | 3 | Number of hindered internal rotor calculation restarts in case a lower energy point is found along a scan. |
 | `max_dihed` | 5 | Maximum number of diherals for which exhaustive conformation search is done. |
 | `random_conf` | 500 | Number of random conformers in case no exhaustive search is done. |
 
