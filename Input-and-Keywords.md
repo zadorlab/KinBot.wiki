@@ -204,7 +204,6 @@ Note the three levels:
 | `irc_stepsize` | 20 | Step size in IRC calculations in units of 0.01 Bohr. | all |
 | `single_point_qc` | molpro | Code to use for single-point (L3) energies.
 | `single_point_template` | '' | If not specified, the default template is used. The user can specify a path to a modified file. An example is shown below this table. | all |
-| `single_point_ppn` | 1 | Number of cores to run the single-point calculations on. | all |
 | `single_point_key` | MYENERGY | String to parse when searching for the energy in output. | Molpro |
 
 KinBot's internal Molpro template:
@@ -246,7 +245,7 @@ myenb(2) = energy(2)
 |`queue_template`| '' | The user can supply a queue submission script. The parameter is the name of the file. For details see below this table.|
 |`slurm_feature`| ''| The SLURM feature defined after the -C, see [here](https://slurm.schedmd.com/sbatch.html).|
 |`ppn`|1|Number of cores per quantum chemistry calculation, e.g., in Gaussian the number after %nprocshared.| 
-|`zf`| 4| Number of characters in file numbers.|
+| `single_point_ppn` | 1 | Number of cores to run the single-point calculations on. | all ||`zf`| 4| Number of characters in file numbers.|
 |`delete_intermediate_files`| 0| Delete `chk`, `py` and `pbs` or `sbatch` files. Can be useful is disk space is limited. However, care must be taken. If for instance the `barrier_threshold` is increased, the deleted `chk` files will prevent the IRC calculations to proceed. Use this keyword wisely.|
 |`queue_job_limit`| -1 | If set to a positive number, no more than `queue_job_limit` jobs from use `username` are submitted to the queue. This counts jobs from other KinBot jobs or any other application from the user. The wait time is incremented in 30 s intervals.|
 
