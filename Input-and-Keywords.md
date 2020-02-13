@@ -298,7 +298,7 @@ The user can supply a file placed in the same directory as the input file, which
 |`ChemicalEigenvalueMax`| 0.2 |See MESS manual.| MESS |
 |`EnergyRelaxationFactor`|200| See MESS manual.| MESS |
 |`EnergyRelaxationPower`| 0.85| See MESS manual.| MESS |
-|`EnergyRelaxationExponentCutoff`|12| See MESS manual.| MESS |
+|`EnergyRelaxationExponentCutoff`|15| See MESS manual.| MESS |
 |`Epsilons`| 7.08, 310.387|  See MESS manual.| MESS |
 |`Sigmas`|2.576, 6.000| See MESS manual| MESS |
 |`Masses`| 4.0, 87.0|  See MESS manual| MESS |
