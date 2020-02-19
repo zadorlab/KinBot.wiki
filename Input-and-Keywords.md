@@ -77,6 +77,15 @@ This is an example input:
 | `rotation_restart` | 3 | Number of hindered internal rotor calculation restarts in case a lower energy point is found along a scan. |
 | `max_dihed` | 5 | Maximum number of diherals for which exhaustive conformation search is done. |
 | `random_conf` | 500 | Number of random conformers in case no exhaustive search is done. |
+| `min_bond_break` | 2 | In the combinatorial reaction search, this parameter specifies the minimum number of bonds to be broken per reaction. |
+| `max_bond_break` | 3 | In the combinatorial reaction search, this parameter specifies the maximum number of bonds to be broken per reaction. |
+| `comb_molec` | 1 | In the combinatorial reaction search, allow for molecular pathways. |
+| `comb_rad` | 1 | In the combinatorial reaction search, allow for radical pathways. |
+| `comb_lone` | 1 | In the combinatorial reaction search, allow for reactions involving lone electron pairs. |
+| `comb_pi` | 1 | In the combinatorial reaction search, allow for reactions involving pi-electrons. |
+| `break_valence` | 1 | In the combinatorial reaction search, allow for atom valences to be altered. |
+| `one_reaction_comb` | 0 | Search for a specific reaction using the combinatorial algorithm. |
+| `one_reaction_fam` | 0 | Search for a specific reactions using the reaction family algorithm. |
 
 Reaction types:
 * `intra_H_migration`
