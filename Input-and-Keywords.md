@@ -10,7 +10,7 @@
 
 ## Input
 The main input is a json file (e.g. called input.json) in the directory where the calculations will be run.
-The json dictionary lists the options and parameters of the KinBot run. When a default parameter value is defined, the keywords are optional. All keywords are case-sensitive.
+The json dictionary lists the options and parameters of the KinBot run. When a default parameter value is defined, the keywords are optional. All keywords are case-sensitive. The username parameter needs to be specifically set for each users .json file.
 
 This is an example input:
 ```
@@ -31,7 +31,7 @@ This is an example input:
 "homolytic_scissions" : 0,
 "barrier_threshold" : 50.0,
 "ppn" : 4,
-
+"username" : "user",
 "smiles" : "[CH2]CCCC"
 }
 ```
