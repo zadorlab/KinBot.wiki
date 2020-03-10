@@ -32,6 +32,8 @@ This is an example input:
 "barrier_threshold" : 50.0,
 "ppn" : 4,
 "username" : "user",
+"single_point_command" : "molpro -d /scratch/ --mpp -n 4,
+"single_point_ppn" : 4,
 "smiles" : "[CH2]CCCC"
 }
 ```
@@ -217,7 +219,7 @@ Note the three levels:
 | `irc_stepsize` | 20 | Step size in IRC calculations in units of 0.01 Bohr. | all |
 | `single_point_qc` | molpro | Code to use for single-point (L3) energies.
 | `single_point_template` | - | If not specified, the default template is used. The user can specify a path to a modified file. An example is shown below this table. | all |
-| `single_point_command` | - | Command line string to run Molpro. User should always define this parameter if running single point calculations. | Molpro |
+| `single_point_command` | - | Command line string to run Molpro. User should always define this parameter if running single point calculations. If -n option for Molpro is used, the value (i.e. -n 4) should match the single_point_ppn value defined below. | Molpro |
 | `single_point_key` | - | String to parse when searching for the energy in output. User should always define. | Molpro |
 
 KinBot's internal Molpro template:
