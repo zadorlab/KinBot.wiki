@@ -216,8 +216,8 @@ Note the three levels:
 | `irc_maxsteps` | 30 | Maximum number of steps in IRC calculations. | all |
 | `irc_stepsize` | 20 | Step size in IRC calculations in units of 0.01 Bohr. | all |
 | `single_point_qc` | molpro | Code to use for single-point (L3) energies.
-| `single_point_template` | '' | If not specified, the default template is used. The user can specify a path to a modified file. An example is shown below this table. | all |
-| `single_point_key` | '' | String to parse when searching for the energy in output. User should always define. | Molpro |
+| `single_point_template` | - | If not specified, the default template is used. The user can specify a path to a modified file. An example is shown below this table. | all |
+| `single_point_key` | - | String to parse when searching for the energy in output. User should always define. | Molpro |
 
 KinBot's internal Molpro template:
 ```
