@@ -32,7 +32,7 @@ This is an example input:
 "barrier_threshold" : 50.0,
 "ppn" : 4,
 "username" : "user",
-"single_point_command" : "molpro -d /scratch/ --mpp -n 4,
+"single_point_command" : "molpro -d /scratch/ --mpp -n 4",
 "single_point_ppn" : 4,
 "smiles" : "[CH2]CCCC"
 }
