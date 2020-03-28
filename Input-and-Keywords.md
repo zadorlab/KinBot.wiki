@@ -59,35 +59,35 @@ This is an example input:
 
 | parameter  | default  | description  |
 |---|---|---|
-| `reaction_search`  | 1  | 1: search for reactions, 0: do not. |
-| `families`  | [‘all’]  | List of the reaction types to use in the reaction search. If ‘all’ is put in the list, all of the families are used. Otherwise it is possible to choose any number from the list underneath this section. Additionally, it is possible to supply 'combinatorial' which searches for reactions in a combinatorial fashion. This leads to a very large number of reaction searches. |
-| `skip_chemids` | [‘none’] | List of chemids to skip KinBot runs of during PES calculations. If 'none' is put in the list then all of the chemids generated during a PES calculation for KinBot runs will be submitted. Skipped chemids should be entered as strings, e.g., `['842282702691721350181',  '842282832261801180571']`. |
-| `homolytic_scissions`  | 0  |  Break all single non-cyclic bonds and calculate the energies of the products which are showed on the final plots  |
-| `specific_reactions`  | 0  |  Search for specific reaction in which user defined bonds are broken or formed based on the 'break_bonds' and 'form_bonds' parameters below. Feature is in testing/development. |
-| `break_bonds`  | []  | Bond between atoms listed will be broken. (ex: [2,5] breaks the bond between atoms 2 and 5.) Atom numbering begins at index 0. |
-| `form_bonds`  | []  | Bond between atoms listed will be formed. (ex: [3,4] forms the bond between atoms 3 and 4.) Atom numbering begins at index 0.
-| `barrier_threshold`  | 100.0  | Maximum electronic energy (i.e., no ZPE is included) in kcal mol<sup>-1</sup> above which barriers are neglected and the search for products is terminated. |
-| `scan_step` | 30 | Number of scan points for reaction families where no geometry template is given but rather the TS is searched for via scanning the energy as a function of the bond length of two atoms
-| `pes` | 0 | 0: search only for the reactions of the starting well, 1: explore the full multiwell PES.
-| `simultaneous_kinbot` | 5 | Maximum number of simultaneous kinbot runs during a full pes search
-| `high_level` | 0 | 1: run high-level (L2) optimizations and frequency calculations, 0: the low-level (L1) results are used |
-| `conformer_search` | 0 | 1: perform conformational search, 0: do not. |
-| `rotor_scan` | 0 | 1: perform 1D hindered rotor scans, 0: do not. |
-| `nrotation` | 12 | Number of energy evaluations along a 1D hindered rotor scan. |
-| `plot_hir_profiles` | 0 | Make figures of the HIR profiles |            
-| `me` | 0 | 1: automatically run the master equation calculations, 0: do not. | 
-| `rotation_restart` | 3 | Number of hindered internal rotor calculation restarts in case a lower energy point is found along a scan. |
-| `max_dihed` | 5 | Maximum number of diherals for which exhaustive conformation search is done. |
-| `random_conf` | 500 | Number of random conformers in case no exhaustive search is done. |
-| `min_bond_break` | 2 | In the combinatorial reaction search, this parameter specifies the minimum number of bonds to be broken per reaction. |
-| `max_bond_break` | 3 | In the combinatorial reaction search, this parameter specifies the maximum number of bonds to be broken per reaction. |
-| `comb_molec` | 1 | In the combinatorial reaction search, allow for molecular pathways. |
-| `comb_rad` | 1 | In the combinatorial reaction search, allow for radical pathways. |
-| `comb_lone` | 1 | In the combinatorial reaction search, allow for reactions involving lone electron pairs. |
-| `comb_pi` | 1 | In the combinatorial reaction search, allow for reactions involving pi-electrons. |
-| `break_valence` | 1 | In the combinatorial reaction search, allow for atom valences to be altered. |
-| `one_reaction_comb` | 0 | Search for a specific reaction using the combinatorial algorithm. |
-| `one_reaction_fam` | 0 | Search for a specific reactions using the reaction family algorithm. |
+| `reaction_search`  | `1`  | `1`: search for reactions, `0`: do not. |
+| `families`  | `["all"]`  | List of the reaction types to use in the reaction search. If ‘all’ is put in the list, all of the families are used. Otherwise it is possible to choose any number from the list underneath this section. Additionally, it is possible to supply 'combinatorial' which searches for reactions in a combinatorial fashion. This leads to a very large number of reaction searches. |
+| `skip_chemids` | `["none"]` | List of chemids to skip KinBot runs of during PES calculations. If 'none' is put in the list then all of the chemids generated during a PES calculation for KinBot runs will be submitted. Skipped chemids should be entered as strings, e.g., `["842282702691721350181", "842282832261801180571"]`. |
+| `homolytic_scissions`  | `0`  |  Break all single non-cyclic bonds and calculate the energies of the products which are showed on the final plots  |
+| `specific_reactions`  | `0`  |  Search for specific reaction in which user defined bonds are broken or formed based on the 'break_bonds' and 'form_bonds' parameters below. Feature is in testing/development. |
+| `break_bonds`  | `[]`  | Bond between atoms listed will be broken. (ex: `[2,5]` breaks the bond between atoms 2 and 5.) Atom numbering begins at index 0. |
+| `form_bonds`  | `[]`  | Bond between atoms listed will be formed. (ex: `[3,4]` forms the bond between atoms 3 and 4.) Atom numbering begins at index 0.
+| `barrier_threshold`  | `100.0`  | Maximum electronic energy (i.e., no ZPE is included) in kcal mol<sup>-1</sup> above which barriers are neglected and the search for products is terminated. |
+| `scan_step` | `30` | Number of scan points for reaction families where no geometry template is given but rather the TS is searched for via scanning the energy as a function of the bond length of two atoms
+| `pes` | `0` | `0`: search only for the reactions of the starting well, `1`: explore the full multiwell PES.
+| `simultaneous_kinbot` | `5` | Maximum number of simultaneous kinbot runs during a full pes search
+| `high_level` | `0` | `1`: run high-level (L2) optimizations and frequency calculations, `0`: the low-level (L1) results are used |
+| `conformer_search` | `0` | `1`: perform conformational search, `0`: do not. |
+| `rotor_scan` | `0` | `1`: perform 1D hindered rotor scans, `0`: do not. |
+| `nrotation` | `12` | Number of energy evaluations along a 1D hindered rotor scan. |
+| `plot_hir_profiles` | `0` | Make figures of the HIR profiles |            
+| `me` | `0` | `1`: automatically run the master equation calculations, `0`: do not. | 
+| `rotation_restart` | `3` | Number of hindered internal rotor calculation restarts in case a lower energy point is found along a scan. |
+| `max_dihed` | `5` | Maximum number of diherals for which exhaustive conformation search is done. |
+| `random_conf` | `500` | Number of random conformers in case no exhaustive search is done. |
+| `min_bond_break` | `2` | In the combinatorial reaction search, this parameter specifies the minimum number of bonds to be broken per reaction. |
+| `max_bond_break` | `3` | In the combinatorial reaction search, this parameter specifies the maximum number of bonds to be broken per reaction. |
+| `comb_molec` | `1` | In the combinatorial reaction search, allow for molecular pathways. |
+| `comb_rad` | `1` | In the combinatorial reaction search, allow for radical pathways. |
+| `comb_lone` | `1` | In the combinatorial reaction search, allow for reactions involving lone electron pairs. |
+| `comb_pi` | `1` | In the combinatorial reaction search, allow for reactions involving pi-electrons. |
+| `break_valence` | `1` | In the combinatorial reaction search, allow for atom valences to be altered. |
+| `one_reaction_comb` | `0` | Search for a specific reaction using the combinatorial algorithm. |
+| `one_reaction_fam` | `0` | Search for a specific reactions using the reaction family algorithm. |
 
 Reaction types:
 * `intra_H_migration`
@@ -205,14 +205,14 @@ Note the three levels:
 
 | parameter  | default  | description  | use with... |
 |---|---|---|---|
-| `qc` | gauss | The quantum chemistry package to use: available ones are 'gauss' for Gaussian, 'nwchem' for NWChem and 'qchem' for Q-Chem, but currently only Gaussian is supported. | |
-| `methodclass` | dft |  Class of methods used, other available values are mp2 or scf.  | NWChem |
-| `qc_command` | g09 | Command to run the quantum chemistry code. | all | 
-| `method` | b3lyp |  Low-level (L1) method for reaction searches and conformational searches. | all |
-| `basis` | 6-31G | Low-level (L1) basis set for reaction searches and conformational searches. | all | 
-| `calcall_ts` | 0 | 1: Use CalcAll in the final optimization of saddle points at the L1 level. It is quite crucial in certain cases to use this setting. 0: do not |
-| `high_level_method` | M062X |  High-level (L2) method for energy and frequency calculations. | all | 
-| `high_level_basis` | 6-311++G(d,p) | High-level (L2) basis set for energy and frequency calculations. | all | 
+| `qc` | `"gauss"` | The quantum chemistry package to use: available ones are 'gauss' for Gaussian, `"nwchem"` for NWChem and `"qchem"` for Q-Chem, but currently only Gaussian is supported. | |
+| `methodclass` | `"dft"` |  Class of methods used, other available values are `"mp2"` or `"scf"`.  | NWChem |
+| `qc_command` | `"g09"` | Command to run the quantum chemistry code. | all | 
+| `method` | `"b3lyp"` |  Low-level (L1) method for reaction searches and conformational searches. | all |
+| `basis` | `"6-31G"` | Low-level (L1) basis set for reaction searches and conformational searches. | all | 
+| `calcall_ts` | `0` | 1: Use CalcAll in the final optimization of saddle points at the L1 level. It is quite crucial in certain cases to use this setting. 0: do not |
+| `high_level_method` | `"M062X"` |  High-level (L2) method for energy and frequency calculations. | all | 
+| `high_level_basis` | `"6-311++G(d,p)"` | High-level (L2) basis set for energy and frequency calculations. | all | 
 | `integral` | - |  Integral grid, only used for the high-level (L2) calculations. | Gaussian |
 | `opt` | - |  Convergence threshold in L2 calculations, as in `Opt=VeryTight`. | Gaussian |
 | `irc_maxsteps` | 30 | Maximum number of steps in IRC calculations. | all |
