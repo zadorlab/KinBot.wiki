@@ -61,6 +61,7 @@ This is an example input:
 |---|---|---|
 | `reaction_search`  | `1`  | `1`: search for reactions, `0`: do not. |
 | `families`  | `["all"]`  | List of the reaction types to use in the reaction search. If ‘all’ is put in the list, all of the families are used. Otherwise it is possible to choose any number from the list underneath this section. Additionally, it is possible to supply 'combinatorial' which searches for reactions in a combinatorial fashion. This leads to a very large number of reaction searches. |
+| `skip_families` | `["none"]` | List of reaction families to skip during a kinbot run. |
 | `skip_chemids` | `["none"]` | List of chemids to skip KinBot runs of during PES calculations. If 'none' is put in the list then all of the chemids generated during a PES calculation for KinBot runs will be submitted. Skipped chemids should be entered as strings, e.g., `["842282702691721350181", "842282832261801180571"]`. |
 | `homolytic_scissions`  | `0`  |  Break all single non-cyclic bonds and calculate the energies of the products which are showed on the final plots  |
 | `specific_reactions`  | `0`  |  Search for specific reaction in which user defined bonds are broken or formed based on the 'break_bonds' and 'form_bonds' parameters below. Feature is in testing/development. |
