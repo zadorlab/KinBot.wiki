@@ -538,5 +538,5 @@ The user can supply a file placed in the same directory as the input file, which
 |`EnergyRelaxationExponentCutoff`|15| See MESS manual.| MESS |
 | `epsilon` | 0. | The epsilon/kB parameter (CHEMKIN style) from the Lennard-Jones potential in Kelvin. | MESS |
 | `sigma` | 0. | The sigma parameter from the Lennard-Jones potential in Angstrom. |MESS |
-| `collider` | `He` | The symbol for the collider, `He`, `N2` or `Ar`. |MESS |
+| `collider` | `He` | The symbol for the collider, `He`, `N2`, `Ar`, `O2` or `H2O`. |MESS |
 |`mesmer_command`|mesmer|Command to run MESMER| MESMER |
