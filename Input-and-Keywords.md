@@ -544,8 +544,6 @@ The user can supply a file placed in the same directory as the input file, which
 |`mesmer_command`|mesmer|Command to run MESMER| MESMER |
 
 ## Parameters Controlling the Uncertainty Analysis of Master Equation
-
-|`mesmer_command`|mesmer|Command to run MESMER| MESMER |
 | parameter  | default  | description  | use with... |
 |---|---|---|---|
 |`uq` |0 | Turns on (0)/ off (1) Uncertainty Analysis feature. |MESS |
