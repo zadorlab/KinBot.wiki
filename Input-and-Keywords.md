@@ -544,9 +544,10 @@ The user can supply a file placed in the same directory as the input file, which
 |`mesmer_command`|mesmer|Command to run MESMER| MESMER |
 
 ## Parameters Controlling the Uncertainty Analysis of Master Equation
-| `uq` | 0 | Turns on (0)/ off (1) Uncertainty Analysis feature. | MESS |
-| `uq_n` | 100 | Number of MESS input files generated/number of iterations of MESS calculations | MESS |
-| `uq_max_runs` | 5 | Maximum number of MESS calculations submitted to the queue at once | MESS | 
-| `well_uq` | 0.5 | Uncertainty in stable intermediate  energy, +/- 0.5 kcal/mol | MESS |
-| `barrier_uq` | 1.0 |Uncertainty in saddle point (TS) energy, +/- 1.0 kcal/mol | MESS | | `freq_uq` | 1.2 | Uncertainty in positive frequency, factor of 1.2 corresponds to values ranging from 0.833 to 1.2 times the original frequency | MESS |
-| `imagfreq_uq` | 1.1 | Uncertainty in negative frequency, factor of 1.1 corresponds to values ranging from 0.909 to 1.1 times the original frequency.
+|`uq`|0| Turns on (0)/ off (1) Uncertainty Analysis feature.|MESS|
+|`uq_n`|100| Number of MESS input files generated/number of iterations of MESS calculations|MESS|
+|`uq_max_runs`|5|Maximum number of MESS calculations submitted to the queue at once|MESS| 
+|`well_uq`|0.5|Uncertainty in stable intermediate  energy, +/- 0.5 kcal/mol|MESS|
+|`barrier_uq`|1.0|Uncertainty in saddle point (TS) energy, +/- 1.0 kcal/mol|MESS| 
+|`freq_uq`|1.2|Uncertainty in positive frequency, factor of 1.2 corresponds to values ranging from 0.833 to 1.2 times the original frequency|MESS|
+|`imagfreq_uq`|1.1|Uncertainty in negative frequency, factor of 1.1 corresponds to values ranging from 0.909 to 1.1 times the original frequency.|MESS|
