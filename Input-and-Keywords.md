@@ -544,9 +544,12 @@ The user can supply a file placed in the same directory as the input file, which
 |`mesmer_command`|mesmer|Command to run MESMER| MESMER |
 
 ## Parameters Controlling the Uncertainty Analysis of Master Equation
+
+|`mesmer_command`|mesmer|Command to run MESMER| MESMER |
 | parameter  | default  | description  | use with... |
-|---|---|---|---||`uq` |0 | Turns on (0)/ off (1) Uncertainty Analysis feature. |MESS |
-|`uq_n`|100| Number of MESS input files generated/number of iterations of MESS calculations|MESS|
+|---|---|---|---|
+|`uq` |0 | Turns on (0)/ off (1) Uncertainty Analysis feature. |MESS |
+|`uq_n` |100 |Number of MESS input files generated/number of iterations of MESS calculations |MESS |
 |`uq_max_runs`|5|Maximum number of MESS calculations submitted to the queue at once|MESS| 
 |`well_uq`|0.5|Uncertainty in stable intermediate  energy, +/- 0.5 kcal/mol|MESS|
 |`barrier_uq`|1.0|Uncertainty in saddle point (TS) energy, +/- 1.0 kcal/mol|MESS| 
