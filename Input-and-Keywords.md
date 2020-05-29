@@ -542,3 +542,6 @@ The user can supply a file placed in the same directory as the input file, which
 | `sigma` | 0. | The sigma parameter from the Lennard-Jones potential in Angstrom. |MESS |
 | `collider` | `He` | The symbol for the collider, `He`, `N2`, `Ar`, `O2` or `H2O`. |MESS |
 |`mesmer_command`|mesmer|Command to run MESMER| MESMER |
+
+## Parameters Controlling the Uncertainty Analysis of Master Equation
+|
