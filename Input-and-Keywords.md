@@ -91,6 +91,10 @@ This is an example input:
 | `break_valence` | `1` | In the combinatorial reaction search, allow for atom valences to be altered. |
 | `one_reaction_comb` | `0` | Search for a specific reaction using the combinatorial algorithm. |
 | `one_reaction_fam` | `0` | Search for a specific reactions using the reaction family algorithm. |
+| `barrierless_saddle` | `{}` | Prescribe which bonds to be broken for which species to search for the `barrierless_saddle` channel in the following form: `{chemid1: [[atom1, atom2], [atom3, atom4], ...], [chemid2: [..]]}`. In this case for species 1 defined by the chemid two barrierless channels are searched for, the breaking of the `atom1 -- atom2` and `atom3 -- atom4` bonds. For species 2 further requests can be provided. Note that the family can only be requested once the chemids and the atom numbers are known, such as on a restart. |
+| `barrierless_saddle_start` | `2.0` | The starting distance for the scan in the `barrierless_saddle` family in Angstrom. |
+| `barrierless_saddle_step` | `0.2` | The step size for the scan in the `barrierless_saddle` family in Angstrom. |
+  
 
 Reaction types:
 * `intra_H_migration`
@@ -454,9 +458,15 @@ Note the three levels:
 | `irc_maxsteps` | 30 | Maximum number of steps in IRC calculations. | all |
 | `irc_stepsize` | 20 | Step size in IRC calculations in units of 0.01 Bohr. | all |
 | `single_point_qc` | molpro | Code to use for single-point (L3) energies.
-| `single_point_template` | - | If not specified, the default template is used. The user can specify a path to a modified file. An example is shown below this table. | all |
-| `single_point_command` | - | Command line string to run Molpro. User should always define this parameter if running single point calculations. If -n option for Molpro is used, the value (i.e. -n 4) should match the single_point_ppn value defined below. | Molpro |
-| `single_point_key` | - | String to parse when searching for the energy in output. User should always define. | Molpro |
+| `single_point_template` | `''` | If not specified, the default template is used. The user can specify a path to a modified file. An example is shown below this table. | all |
+| `barrierless_saddle_single_point_template` | `''` | Molpro template for the `barrierless_saddle` family's L3 calculation. The user needs to provide this template, typically a CASPT2 calculation. | all |
+| `barrierless_saddle_norbital` | `0` | Number of active orbitals for the L3 `barrierless_saddle` calculation. |  
+| `barrierless_saddle_nelectron` | `0` | Number of electrons in the active orbitals for the L3 `barrierless_saddle` calculation. |  
+| `barrierless_saddle_nstate` | `0` | Number of states for the L3 `barrierless_saddle` calculation. | 
+| `single_point_command` | `''` | Command line string to run Molpro. User should always define this parameter if running single point calculations. If -n option for Molpro is used, the value (i.e. -n 4) should match the single_point_ppn value defined below. | Molpro |
+| `single_point_key` | `''` | String to parse when searching for the energy in output. User should always define. | Molpro |
+| `barrierless_saddle_single_point_key` | `''` | String to parse when searching for the energy in output for the L3 `barrierless_saddle` calculation. User should always define. | Molpro |
+
 
 KinBot's internal Molpro template:
 ```
