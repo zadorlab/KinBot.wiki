@@ -419,6 +419,15 @@ Reaction types:
         |   |
         X - X ==> X=X  + H2 
 
+* `barrierless_saddle`
+
+        This is not an RMG class.
+
+        R - R ==> R + R
+
+        Attempts to find a saddle point for a nominally barrierless reaction.
+         
+
 ## Keywords Controlling the Quantum Chemical Calculations
 
 Note the three levels:
@@ -431,11 +440,15 @@ Note the three levels:
 | `qc` | `"gauss"` | The quantum chemistry package to use: available ones are 'gauss' for Gaussian, `"nwchem"` for NWChem and `"qchem"` for Q-Chem, but currently only Gaussian is supported. | |
 | `methodclass` | `"dft"` |  Class of methods used, other available values are `"mp2"` or `"scf"`.  | NWChem |
 | `qc_command` | `"g09"` | Command to run the quantum chemistry code. | all | 
-| `method` | `"b3lyp"` |  Low-level (L1) method for reaction searches and conformational searches. | all |
-| `basis` | `"6-31G"` | Low-level (L1) basis set for reaction searches and conformational searches. | all | 
+| `method` | `"b3lyp"` |  Low-level (L1) method for reaction and conformational searches. | all |
+| `basis` | `"6-31G"` | Low-level (L1) basis set for reaction and conformational searches. | all | 
+| `barrierless_saddle_method` | `"b3lyp"` |  Low-level (L1) method for the `barrierless_saddle` family reaction and conformational searches. | all |
+| `barrierless_saddle_basis` | `"6-31G"` | Low-level (L1) basis set for the `barrierless_saddle` family reaction and conformational searches. | all | 
 | `calcall_ts` | `0` | 1: Use CalcAll in the final optimization of saddle points at the L1 level. It is quite crucial in certain cases to use this setting. 0: do not |
 | `high_level_method` | `"M062X"` |  High-level (L2) method for energy and frequency calculations. | all | 
 | `high_level_basis` | `"6-311++G(d,p)"` | High-level (L2) basis set for energy and frequency calculations. | all | 
+| `barrierless_saddle_method_high` | `"b3lyp"` |  High-level (L2) basis set for energy and frequency calculations for the `barrierless_saddle` family. | all |
+| `barrierless_saddle_basis_high` | `"6-31G"` | High-level (L2) basis set for energy and frequency calculations for the `barrierless_saddle` family. | all | 
 | `integral` | - |  Integral grid, only used for the high-level (L2) calculations. | Gaussian |
 | `opt` | - |  Convergence threshold in L2 calculations, as in `Opt=VeryTight`. | Gaussian |
 | `irc_maxsteps` | 30 | Maximum number of steps in IRC calculations. | all |
