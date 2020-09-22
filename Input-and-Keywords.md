@@ -66,7 +66,7 @@ This is an example input:
 | `skip_families` | `["none"]` | List of reaction families to skip during a kinbot run. |
 | `skip_chemids` | `["none"]` | List of chemids to skip KinBot runs of during PES calculations. If 'none' is put in the list then all of the chemids generated during a PES calculation for KinBot runs will be submitted. Skipped chemids should be entered as strings, e.g., `["842282702691721350181", "842282832261801180571"]`. |
 | `homolytic_scissions`  | `0`  |  Break all single non-cyclic bonds and calculate the energies of the products which are showed on the final plots  |
-| `specific_reactions`  | `0`  |  Search for specific reaction in which user defined bonds are broken or formed based on the 'break_bonds' and 'form_bonds' parameters below. Feature is in testing/development. |
+| `specific_reaction`  | `0`  |  Search for specific reaction in which user defined bonds are broken or formed based on the 'break_bonds' and 'form_bonds' parameters below. Feature is in testing/development. |
 | `break_bonds`  | `[]`  | Bond between atoms listed will be broken. (ex: `[2,5]` breaks the bond between atoms 2 and 5.) Atom numbering begins at index 0. |
 | `form_bonds`  | `[]`  | Bond between atoms listed will be formed. (ex: `[3,4]` forms the bond between atoms 3 and 4.) Atom numbering begins at index 0.
 | `barrier_threshold`  | `100.0`  | Maximum electronic energy (i.e., no ZPE is included) in kcal mol<sup>-1</sup> above which barriers are neglected and the search for products is terminated. |
