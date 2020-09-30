@@ -81,6 +81,7 @@ This is an example input:
 | `me` | `0` | `1`: automatically run the master equation calculations, `0`: do not. | 
 | `rotation_restart` | `3` | Number of hindered internal rotor calculation restarts in case a lower energy point is found along a scan. |
 | `max_dihed` | `5` | Maximum number of diherals for which exhaustive conformation search is done. |
+| `conf_grid` | `3` | The angular grid for dihedrals in the conformational search, angle = 360 / grid. |
 | `random_conf` | `500` | Number of random conformers in case no exhaustive search is done. |
 | `min_bond_break` | `2` | In the combinatorial reaction search, this parameter specifies the minimum number of bonds to be broken per reaction. |
 | `max_bond_break` | `3` | In the combinatorial reaction search, this parameter specifies the maximum number of bonds to be broken per reaction. |
