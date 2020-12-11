@@ -92,6 +92,7 @@ This is an example input:
 | `break_valence` | `1` | In the combinatorial reaction search, allow for atom valences to be altered. |
 | `one_reaction_comb` | `0` | Search for a specific reaction using the combinatorial algorithm. |
 | `one_reaction_fam` | `0` | Search for a specific reactions using the reaction family algorithm. |
+| `ringrange` | `[3, 9]` | For cyclic transition states search for cycle sizes within this range. | 
 | `barrierless_saddle` | `{}` | Prescribe which bonds to be broken for which species to search for the `barrierless_saddle` channel in the following form: `{chemid1: [[atom1, atom2], [atom3, atom4], ...], [chemid2: [..]]}`. In this case for species 1 defined by the chemid two barrierless channels are searched for, the breaking of the `atom1 -- atom2` and `atom3 -- atom4` bonds. For species 2 further requests can be provided. Note that the family can only be requested once the chemids and the atom numbers are known, such as on a restart. |
 | `barrierless_saddle_start` | `2.0` | The starting distance for the scan in the `barrierless_saddle` family in Angstrom. |
 | `barrierless_saddle_step` | `0.2` | The step size for the scan in the `barrierless_saddle` family in Angstrom. |
@@ -444,7 +445,7 @@ Note the three levels:
 |---|---|---|---|
 | `qc` | `"gauss"` | The quantum chemistry package to use: available ones are 'gauss' for Gaussian, `"nwchem"` for NWChem and `"qchem"` for Q-Chem, but currently only Gaussian is supported. | |
 | `methodclass` | `"dft"` |  Class of methods used, other available values are `"mp2"` or `"scf"`.  | NWChem |
-| `qc_command` | `"g09"` | Command to run the quantum chemistry code. | all | 
+| `qc_command` | `"g16"` | Command to run the quantum chemistry code. | all | 
 | `method` | `"b3lyp"` |  Low-level (L1) method for reaction and conformational searches. | all |
 | `basis` | `"6-31G"` | Low-level (L1) basis set for reaction and conformational searches. | all | 
 | `barrierless_saddle_method` | `"b3lyp"` |  Low-level (L1) method for the `barrierless_saddle` family reaction and conformational searches. | all |
