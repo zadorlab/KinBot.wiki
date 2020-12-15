@@ -459,6 +459,7 @@ Note the three levels:
 | `opt` | - |  Convergence threshold in L2 calculations, as in `Opt=VeryTight`. | Gaussian |
 | `irc_maxsteps` | 30 | Maximum number of steps in IRC calculations. | all |
 | `irc_stepsize` | 20 | Step size in IRC calculations in units of 0.01 Bohr. | all |
+| `L3_calc`| 0 | Turn on or off the generation of L3 input files and the reading of the L3 output files.| |
 | `single_point_qc` | molpro | Code to use for single-point (L3) energies.
 | `single_point_template` | `''` | If not specified, the default template is used. The user can specify a path to a modified file. An example is shown below this table. | all |
 | `barrierless_saddle_single_point_template` | `''` | Molpro template for the `barrierless_saddle` family's L3 calculation. The user needs to provide this template, typically a CASPT2 calculation. | all |
