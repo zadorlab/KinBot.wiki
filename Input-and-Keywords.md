@@ -581,3 +581,10 @@ The user can supply a file placed in the same directory as the input file, which
 |`barrier_uq`|1.0|Uncertainty in saddle point (TS) energy, +/- 1.0 kcal/mol|MESS| 
 |`freq_uq`|1.2|Uncertainty in positive frequency, factor of 1.2 corresponds to values ranging from 0.833 to 1.2 times the original frequency|MESS|
 |`imagfreq_uq`|1.1|Uncertainty in negative frequency, factor of 1.1 corresponds to values ranging from 0.909 to 1.1 times the original frequency.|MESS|
+|`barrierless_rxn`|0|Whether or not you want to include barrierless channels in your MESS input file|MESS|
+|`barrierless_template`|''|Name of the barrierless template file, which holds the barrierless block needed for MESS. Please see the `barrierless_mess.tpl` file in the `tpl` directory.|MESS|
+|`barrierless_prod_template`|''|Name of the barrierless product template file, which holds the barrierless product block needed for MESS. Please see the `barrierless_prod_mess.tpl` file in the `tpl` directory.|MESS|
+|`barrierless_energy`|0.|Energy of the barrierless step of the reaction.|MESS|
+|`barrierless_states_file`|''|Name of the barrierless states file, which holds the state information for the barrierless step. Please see the `mc_flux.out` file in the `tpl` directory.|MESS|
+
+
