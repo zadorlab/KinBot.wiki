@@ -29,8 +29,8 @@ python setup.py install
 Alternatively, you can also install the latest stable version (which might be slightly behind compared to what is on GitHub) using conda, the below example:
 
 ```
-conda install -c zadorlab ase python=3.10
-conda install -c rdkit -c openbabel -c zadorlab kinbot python=3.10
-conda install -c pacchem mess python=3.10
+conda install -c zadorlab ase python=3.8
+conda install -c rdkit -c openbabel -c zadorlab kinbot python=3.8
+conda install -c pacchem mess python=3.8
 ```
 It is advised to install this into a dedicated environment. Also, please modify the `queue_template` keyword and add a custom file to activate the conda environment when the jobs are submitted to the queue. More information about this is [here](https://github.com/zadorlab/KinBot/wiki/Input-and-Keywords#computational-environment).
