@@ -4,6 +4,7 @@
 KinBot is designed to run on high-performance computing resources. 
 
 The following software should be installed to run KinBot:
+* Python >=3.8
 * [Pybel](https://openbabel.org/docs/dev/UseTheLibrary/PythonInstall.html), a Python distribution of OpenBabel 
 * [RDKit including Python bindings](https://www.rdkit.org/docs/Install.html) 
 * A PBS or SLURM workload manager
