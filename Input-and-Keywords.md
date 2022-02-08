@@ -55,7 +55,7 @@ This is an example input:
 | `structure`  | N/A  | Required if no smiles is given  | Structure of the starting well written in one vector in which each atom occupies four consecutive elements: the atom symbol followed by the x, the y and the z Cartesian coordinates of the atom.  |
 | `charge`  | 0  | Charge of the PES. |
 | `mult`  | N/A | Multiplicity of the PES. 1 is singlet, 2 is doublet, etc.  |
-| `dimer`  | 0 | Whether or not species is a dimer  |
+| `bimol`  | 0 | Whether or not the starting point is a bimolecular reaction. (under development)  |
 
 ## Request Actions Taken by KinBot
 
