@@ -539,6 +539,8 @@ while it is the following for SLURM:
 #SBATCH -e {dir}/{name}.err
 {slurm_feature}
 ```
+When queuing is set to 'local', instead, no jobs are submitted and KinBot just performs a 'dry run' evaluating data from already existing files. 
+
 
 The user can supply a file placed in the same directory as the input file, which will be used instead of the above defaults (see `queue_template` keyword). When providing custom templates, it is important to use these original templates and add the necessary lines to them, i.e., do not delete any of the original lines. If a certain line is creating some problems on the given system, it should be commented out rather than deleted. Useful to remember:
 * A line beginning with # is a comment, while a line beginning with #PBS or #SBATCH is a directive.
