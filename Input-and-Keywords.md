@@ -504,7 +504,7 @@ myenb(2) = energy(2)
 ## Computational Environment
 | parameter  | default  | description  |
 |---|---|---|
-|`queuing`|pbs| 'pbs' or 'slurm'|
+|`queuing`|pbs| 'pbs' or 'slurm' or 'local'|
 | `scratch`|/scratch/jzador|Scratch directory of the calculations|
 |`username`| jzador| User name, required.|
 |`queue_name`|medium|Queue name where the calculations are submitted to.|
