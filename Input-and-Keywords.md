@@ -30,7 +30,6 @@ This is an example input:
 "rotor_scan" : 0,
 "high_level" : 0,
 "pes" : 1,
-"homolytic_scissions" : 0,
 "barrier_threshold" : 50.0,
 "ppn" : 4,
 "username" : "user",
@@ -65,7 +64,6 @@ This is an example input:
 | `families`  | `["all"]`  | List of the reaction types to use in the reaction search. If ‘all’ is put in the list, all of the families are used. Otherwise it is possible to choose any number from the list underneath this section. Additionally, it is possible to supply 'combinatorial' which searches for reactions in a combinatorial fashion. This leads to a very large number of reaction searches. |
 | `skip_families` | `["none"]` | List of reaction families to skip during a kinbot run. |
 | `skip_chemids` | `["none"]` | List of chemids to skip KinBot runs of during PES calculations. If 'none' is put in the list then all of the chemids generated during a PES calculation for KinBot runs will be submitted. Skipped chemids should be entered as strings, e.g., `["842282702691721350181", "842282832261801180571"]`. |
-| `homolytic_scissions`  | `0`  |  Break all single non-cyclic bonds and calculate the energies of the products which are showed on the final plots  |
 | `specific_reaction`  | `0`  |  Search for specific reaction in which user defined bonds are broken or formed based on the 'break_bonds' and 'form_bonds' parameters below. Feature is in testing/development. |
 | `break_bonds`  | `[]`  | Bond between atoms listed will be broken. (ex: `[2,5]` breaks the bond between atoms 2 and 5.) Atom numbering begins at index 0. |
 | `form_bonds`  | `[]`  | Bond between atoms listed will be formed. (ex: `[3,4]` forms the bond between atoms 3 and 4.) Atom numbering begins at index 0.
@@ -84,6 +82,9 @@ This is an example input:
 | `max_dihed` | `5` | Maximum number of diherals for which exhaustive conformation search is done. |
 | `conf_grid` | `3` | The angular grid for dihedrals in the conformational search, angle = 360 / grid. |
 | `random_conf` | `500` | Number of random conformers in case no exhaustive search is done. |
+| `multi_conf_tst`| `0` | Set up a multi-conformer TST calculation, useful for low-temperature, e.g., atmospheric chemistry. |
+| `multi_conf_tst_temp`| `300` | Temperature (in K) for which the conformers are considered if `multi_conf_tst` is active. |
+| `multi_conf_tst_boltz`| `0.05` | Fractional abundance as in `exp(-E/RT)`, where `T` is `multi_conf_tst_temp`, above which a conformer is discarded. |
 | `min_bond_break` | `2` | In the combinatorial reaction search, this parameter specifies the minimum number of bonds to be broken per reaction. |
 | `max_bond_break` | `3` | In the combinatorial reaction search, this parameter specifies the maximum number of bonds to be broken per reaction. |
 | `comb_molec` | `1` | In the combinatorial reaction search, allow for molecular pathways. |
