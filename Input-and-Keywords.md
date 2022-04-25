@@ -510,7 +510,7 @@ myenb(2) = energy(2)
 | `scratch`|/scratch/jzador|Scratch directory of the calculations|
 |`username`| jzador| User name, required.|
 |`queue_name`|medium|Queue name where the calculations are submitted to.|
-|`queue_template`| '' | The user can supply a queue submission script. The parameter is the name of the file. For details see below this table. When queuing is set to 'fireworks' a [Fireworks Queue Adapter .yaml file](https://materialsproject.github.io/fireworks/qadapter_programming.html) is expected.|
+|`queue_template`| '' | The user can supply a queue submission script. The parameter is the name of the file. For details see below this table. When queuing is set to 'fireworks' a [Fireworks Queue Adapter .yaml file](https://materialsproject.github.io/fireworks/queue_tutorial.html) is expected.|
 |`slurm_feature`| ''| The SLURM feature defined after the -C, see [here](https://slurm.schedmd.com/sbatch.html).|
 |`ppn`|1|Number of cores per quantum chemistry calculation, e.g., in Gaussian the number after %nprocshared.| 
 | `single_point_ppn` | 4 | Number of cores to run the single-point calculations on. | all |
@@ -541,8 +541,7 @@ while it is the following for SLURM:
 #SBATCH -e {dir}/{name}.err
 {slurm_feature}
 ```
-When `queuing` is set to 'local', instead, no jobs are submitted and KinBot just performs a 'dry run' evaluating data from already existing files. 
-
+When `queuing` is set to 'local', no jobs are submitted and KinBot just performs a 'dry run' evaluating data from already existing files. When it is set to 'fireworks', instead, KinBot expects a file called my_qadapter.yaml to be present in the execution directory if 'queue_template' is not specifed.  
 
 The user can supply a file placed in the same directory as the input file, which will be used instead of the above defaults (see `queue_template` keyword). When providing custom templates, it is important to use these original templates and add the necessary lines to them, i.e., do not delete any of the original lines. If a certain line is creating some problems on the given system, it should be commented out rather than deleted. Useful to remember:
 * A line beginning with # is a comment, while a line beginning with #PBS or #SBATCH is a directive.
