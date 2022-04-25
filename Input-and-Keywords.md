@@ -517,6 +517,8 @@ myenb(2) = energy(2)
 |`zf`| 4| Number of characters in file numbers.|
 |`delete_intermediate_files`| 0| Delete `chk`, `py` and `pbs` or `sbatch` files. Can be useful is disk space is limited. However, care must be taken. If for instance the `barrier_threshold` is increased, the deleted `chk` files will prevent the IRC calculations to proceed. Use this keyword wisely.|
 |`queue_job_limit`| -1 | If set to a positive number, no more than `queue_job_limit` jobs from use `username` are submitted to the queue. This counts jobs from other KinBot jobs or any other application from the user. The wait time is incremented in 30 s intervals. In fireworks this is the number of jobs submitted at the beginning of the simulation. |
+|'lpad_file'| 'my_launchpad.yaml'| Only when using Fireworks. File with the necessary configuration to access the MongoDB server to manage FireWorks tasks.|
+|'fworker_file'| 'my_fworker.yaml'| Only when using Fireworks. File with the necessary configuration to set up a worker carrying out the FireWorks tasks.|
 
 For the queuing system it is often necessary to include system-specific commands in the job submission script. Importantly, when using KinBot in a conda environment, one also has to modify the script to allow the activation and deactivation on the given nodes. To have maximum flexibility, KinBot allows the user to define her or his own script, which overwrites the default. The default template in KinBot for PBS is the following:
 
@@ -551,6 +553,52 @@ The user can supply a file placed in the same directory as the input file, which
   * {dir} = the directory as determined by KinBot
   * {queue_name} = the 'queue_name' keyword's value
   * {slurm_feature} = the 'slurm_feature' keyword's value
+
+Examples of Fireworks configuration files:
+* `my_qadapter.yaml`
+```
+_fw_name: CommonAdapter
+_fw_q_type: SLURM
+rocket_launch: srun -n 8 rlaunch rapidfire --nlaunches infinite
+nodes: 4
+ntasks: 32
+cpus_per_task: 1
+ntasks_per_node: 8
+walltime: '48:00:00'
+qos: regular  
+job_name: KB_FW
+
+pre_rocket: "conda activate kinbot\nmodule load qchem"
+post_rocket: null
+```
+
+* `my_launchpad.yaml`
+```
+authsource: KinBot
+host: mongodb07
+logdir: null
+mongoclient_kwargs: {}
+name: KinBot
+password: *************
+port: 27017
+ssl: false
+ssl_ca_certs: null
+ssl_certfile: null
+ssl_keyfile: null
+ssl_pem_passphrase: null
+strm_lvl: WARNING
+uri_mode: false
+user_indices: []
+username: KinBot_admin
+wf_user_indices: []
+```
+
+* `my_fworker.yaml`
+```
+name: CoriNode
+category: ''
+query: '{}'
+```
 
 ## Parameters Controlling the Master Equation Calculations
 
