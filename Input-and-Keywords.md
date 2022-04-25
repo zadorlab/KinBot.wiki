@@ -506,7 +506,7 @@ myenb(2) = energy(2)
 ## Computational Environment
 | parameter  | default  | description  |
 |---|---|---|
-|`queuing`|pbs| 'pbs' or 'slurm' or 'local'|
+|`queuing`|pbs| 'pbs' or 'slurm' or 'fireworks' or 'local'|
 | `scratch`|/scratch/jzador|Scratch directory of the calculations|
 |`username`| jzador| User name, required.|
 |`queue_name`|medium|Queue name where the calculations are submitted to.|
@@ -516,7 +516,7 @@ myenb(2) = energy(2)
 | `single_point_ppn` | 4 | Number of cores to run the single-point calculations on. | all |
 |`zf`| 4| Number of characters in file numbers.|
 |`delete_intermediate_files`| 0| Delete `chk`, `py` and `pbs` or `sbatch` files. Can be useful is disk space is limited. However, care must be taken. If for instance the `barrier_threshold` is increased, the deleted `chk` files will prevent the IRC calculations to proceed. Use this keyword wisely.|
-|`queue_job_limit`| -1 | If set to a positive number, no more than `queue_job_limit` jobs from use `username` are submitted to the queue. This counts jobs from other KinBot jobs or any other application from the user. The wait time is incremented in 30 s intervals.|
+|`queue_job_limit`| -1 | If set to a positive number, no more than `queue_job_limit` jobs from use `username` are submitted to the queue. This counts jobs from other KinBot jobs or any other application from the user. The wait time is incremented in 30 s intervals. In fireworks this is the number of jobs submitted at the beginning of the simulation. |
 
 For the queuing system it is often necessary to include system-specific commands in the job submission script. Importantly, when using KinBot in a conda environment, one also has to modify the script to allow the activation and deactivation on the given nodes. To have maximum flexibility, KinBot allows the user to define her or his own script, which overwrites the default. The default template in KinBot for PBS is the following:
 
