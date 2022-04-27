@@ -516,9 +516,9 @@ myenb(2) = energy(2)
 | `single_point_ppn` | 4 | Number of cores to run the single-point calculations on. | all |
 |`zf`| 4| Number of characters in file numbers.|
 |`delete_intermediate_files`| 0| Delete `chk`, `py` and `pbs` or `sbatch` files. Can be useful is disk space is limited. However, care must be taken. If for instance the `barrier_threshold` is increased, the deleted `chk` files will prevent the IRC calculations to proceed. Use this keyword wisely.|
-|`queue_job_limit`| -1 | If set to a positive number, no more than `queue_job_limit` jobs from use `username` are submitted to the queue. This counts jobs from other KinBot jobs or any other application from the user. The wait time is incremented in 30 s intervals. In fireworks this is the number of jobs submitted at the beginning of the simulation. |
-|'lpad_file'| 'my_launchpad.yaml'| Only when using Fireworks. File with the necessary configuration to access the MongoDB server to manage FireWorks tasks.|
-|'fworker_file'| 'my_fworker.yaml'| Only when using Fireworks. File with the necessary configuration to set up a worker carrying out the FireWorks tasks.|
+|`queue_job_limit`| -1 | If set to a positive number, no more than `queue_job_limit` jobs from user `username` are submitted to the queue. This counts jobs from other KinBot jobs or any other application from the user and it is checked every 30 seconds. In fireworks mode this is the number of jobs submitted to the queue at the beginning of the simulation. |
+|`lpad_file`| `my_launchpad.yaml`| Only when using Fireworks. File with the necessary configuration to access the MongoDB server to manage FireWorks tasks. See examples below.|
+|`fworker_file`| `my_fworker.yaml`| Only when using Fireworks. File with the necessary configuration to set up a worker carrying out the FireWorks tasks. See examples below.|
 
 For the queuing system it is often necessary to include system-specific commands in the job submission script. Importantly, when using KinBot in a conda environment, one also has to modify the script to allow the activation and deactivation on the given nodes. To have maximum flexibility, KinBot allows the user to define her or his own script, which overwrites the default. The default template in KinBot for PBS is the following:
 
