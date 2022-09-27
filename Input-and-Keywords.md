@@ -444,6 +444,9 @@ Note the three levels:
 * L2 = high-level: level for good geometries and frequencies
 * L3 = single-point : level for accurate electronic energies
 
+Pro tip:
+If you want to add additional keywords to your calculations, you can type them as part of the basis set. E.g., adding dispersion correction at the L2 level looks like `"high_level_basis": "6-311++G** EmpiricalDispersion=GD2"` in the `json` input file.
+
 | parameter  | default  | description  | use with... |
 |---|---|---|---|
 | `qc` | `"gauss"` | The quantum chemistry package to use: available ones are 'gauss' for Gaussian, `"nwchem"` for NWChem and `"qchem"` for Q-Chem, but currently only Gaussian is supported. | |
