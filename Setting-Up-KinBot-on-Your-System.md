@@ -5,8 +5,14 @@ KinBot is designed to run on high-performance computing resources.
 
 The following software should be installed to run KinBot:
 * Python >=3.8
-* A PBS or SLURM workload manager
+* A PBS or SLURM workload manager.
 * [Gaussian](http://gaussian.com/). We have tested KinBot with G09 revision D01 (note that besides Gaussian on the compute nodes its `formchk` utility needs to be available on the head node where KinBot is running). We are currently working on NWChem and QChem to be available with KinBot.
+
+Additionally, KinBot depends on the following libraries. However all of them are downloaded automatically when KinBot is installed via pip, so there's no need for you to install them manually. 
+* numpy>=1.17.0
+* ase>=3.19
+* networkx
+* rmsd
 
 Optionally:
 * One of these master equation solvers to calculate rate coefficients
