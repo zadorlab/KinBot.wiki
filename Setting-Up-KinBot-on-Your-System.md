@@ -20,7 +20,7 @@ Optionally:
   * [MESMER](https://sourceforge.net/projects/mesmer/) 
 * [PESViewer](https://github.com/rubenvdvijver/PESViewer) to visualize the PES
 * [Pybel](https://openbabel.org/docs/dev/UseTheLibrary/Python_Pybel.html), a Python wrapper of OpenBabel 
-* [RDKit including Python bindings](https://www.rdkit.org/docs/Overview.html) 
+* [RDKit including Python bindings](https://www.rdkit.org/docs/Overview.html)
 
 ## Installation 
 KinBot can be installed either via `pip` or `conda`.
