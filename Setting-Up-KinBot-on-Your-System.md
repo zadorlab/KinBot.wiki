@@ -23,9 +23,15 @@ Optionally:
 * [RDKit including Python bindings](https://www.rdkit.org/docs/Overview.html) 
 
 ## Installation 
-KinBot can be installed from PyPI repositories by simply typing:
-```
-pip install kinbot
-```
+KinBot can be installed either via `pip` or `conda`.
+### PIP
+
+    pip install kinbot
+> **Note**
+>  KinBot only works with Python >= 3.8. 
+
+### conda
+
+    conda install -c conda-forge kinbot
 
 In order to run KinBot, please provide the path of a valid batch file for your SLURM/PBS scheduler via the `queue_template` keyword. The details of this and other keywoords can be consulted [here](https://github.com/zadorlab/KinBot/wiki/Input-and-Keywords#computational-environment).
