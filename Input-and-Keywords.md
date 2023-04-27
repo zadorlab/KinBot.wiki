@@ -510,8 +510,8 @@ myenb(2) = energy(2)
 | parameter  | default  | description  |
 |---|---|---|
 |`queuing`|pbs| 'pbs' or 'slurm' or 'fireworks' or 'local'|
-| `scratch`|/scratch/jzador|Scratch directory of the calculations|
-|`username`| jzador| User name, required.|
+| `scratch`|""|Scratch directory of the calculations|
+|`username`|""| User name, required.|
 |`queue_name`|medium|Queue name where the calculations are submitted to.|
 |`queue_template`| '' | The user can supply a queue submission script. The parameter is the name of the file. For details see below this table. When queuing is set to 'fireworks' a [Fireworks Queue Adapter .yaml file](https://materialsproject.github.io/fireworks/queue_tutorial.html) is expected.|
 |`slurm_feature`| ''| The SLURM feature defined after the -C, see [here](https://slurm.schedmd.com/sbatch.html).|
