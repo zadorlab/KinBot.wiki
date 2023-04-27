@@ -456,19 +456,19 @@ If you want to add additional keywords to your calculations, you can type them a
 | `basis` | `"6-31G"` | Low-level (L1) basis set for reaction and conformational searches. | all | 
 | `barrierless_saddle_method` | `"b3lyp"` |  Low-level (L1) method for the `barrierless_saddle` family reaction and conformational searches. | all |
 | `barrierless_saddle_basis` | `"6-31G"` | Low-level (L1) basis set for the `barrierless_saddle` family reaction and conformational searches. | all | 
-| `calcall_ts` | `0` | 1: Use CalcAll in the final optimization of saddle points at the L1 level. It is quite crucial in certain cases to use this setting. 0: do not |
+| `calcall_ts` | `0` | `1`: Use CalcAll in the final optimization of saddle points at the L1 level. It is quite crucial in certain cases to use this setting. `0`: do not |
 | `high_level_method` | `"M062X"` |  High-level (L2) method for energy and frequency calculations. | all | 
 | `high_level_basis` | `"6-311++G(d,p)"` | High-level (L2) basis set for energy and frequency calculations. | all | 
 | `barrierless_saddle_method_high` | `"b3lyp"` |  High-level (L2) basis set for energy and frequency calculations for the `barrierless_saddle` family. | all |
 | `barrierless_saddle_basis_high` | `"6-31G"` | High-level (L2) basis set for energy and frequency calculations for the `barrierless_saddle` family. | all | 
-| `integral` | - |  Integral grid, only used for the high-level (L2) calculations. | Gaussian |
-| `opt` | - |  Convergence threshold in L2 calculations, as in `Opt=VeryTight`. | Gaussian |
-| `irc_maxsteps` | 30 | Maximum number of steps in IRC calculations. | all |
-| `irc_stepsize` | 20 | Step size in IRC calculations in units of 0.01 Bohr. | all |
+| `integral` | `''` |  Integral grid, only used for the high-level (L2) calculations. | Gaussian |
+| `opt` | `''` |  Convergence threshold in L2 calculations, as in `Opt=VeryTight`. | Gaussian |
+| `irc_maxsteps` | `30` | Maximum number of steps in IRC calculations. | all |
+| `irc_stepsize` | `20` | Step size in IRC calculations in units of 0.01 Bohr. | all |
 | `L3_calc`| 0 | Turn on or off the generation of L3 input files and the reading of the L3 output files.| |
 | `single_point_qc` | molpro | Code to use for single-point (L3) energies.
-| `single_point_template` | `''` | If not specified, the default template is used. The user can specify a path to a modified file. An example is shown below this table. | all |
-| `barrierless_saddle_single_point_template` | `''` | Molpro template for the `barrierless_saddle` family's L3 calculation. The user needs to provide this template, typically a CASPT2 calculation. | all |
+| `single_point_template` | `''` | If not specified, the default template is used. The user can specify a path to a modified file. An example is shown below this table. | `'all'` |
+| `barrierless_saddle_single_point_template` | `''` | Molpro template for the `barrierless_saddle` family's L3 calculation. The user needs to provide this template, typically a CASPT2 calculation. | `'all'` |
 | `barrierless_saddle_norbital` | `0` | Number of active orbitals for the L3 `barrierless_saddle` calculation. |  
 | `barrierless_saddle_nelectron` | `0` | Number of electrons in the active orbitals for the L3 `barrierless_saddle` calculation. |  
 | `barrierless_saddle_nstate` | `0` | Number of states for the L3 `barrierless_saddle` calculation. | 
@@ -509,17 +509,17 @@ myenb(2) = energy(2)
 ## Computational Environment
 | parameter  | default  | description  |
 |---|---|---|
-|`queuing`|pbs| 'pbs' or 'slurm' or 'fireworks' or 'local'|
-| `scratch`|""|Scratch directory of the calculations|
-|`username`|""| User name, required.|
-|`queue_name`|medium|Queue name where the calculations are submitted to.|
-|`queue_template`| '' | The user can supply a queue submission script. The parameter is the name of the file. For details see below this table. When queuing is set to 'fireworks' a [Fireworks Queue Adapter .yaml file](https://materialsproject.github.io/fireworks/queue_tutorial.html) is expected.|
-|`slurm_feature`| ''| The SLURM feature defined after the -C, see [here](https://slurm.schedmd.com/sbatch.html).|
+|`queuing`|`pbs`| 'pbs' or 'slurm' or 'fireworks' or 'local'|
+| `scratch`|`''`|Scratch directory of the calculations|
+|`username`|`''`| User name, required.|
+|`queue_name`|`'medium'`|Queue name where the calculations are submitted to.|
+|`queue_template`| `''` | The user can supply a queue submission script. The parameter is the name of the file. For details see below this table. When queuing is set to 'fireworks' a [Fireworks Queue Adapter .yaml file](https://materialsproject.github.io/fireworks/queue_tutorial.html) is expected.|
+|`slurm_feature`| `''`| The SLURM feature defined after the -C, see [here](https://slurm.schedmd.com/sbatch.html).|
 |`ppn`|1|Number of cores per quantum chemistry calculation, e.g., in Gaussian the number after %nprocshared.| 
-| `single_point_ppn` | 4 | Number of cores to run the single-point calculations on. | all |
+| `single_point_ppn` | `4` | Number of cores to run the single-point calculations on. | all |
 |`zf`| 4| Number of characters in file numbers.|
-|`delete_intermediate_files`| 0| Delete `chk`, `py` and `pbs` or `sbatch` files. Can be useful is disk space is limited. However, care must be taken. If for instance the `barrier_threshold` is increased, the deleted `chk` files will prevent the IRC calculations to proceed. Use this keyword wisely.|
-|`queue_job_limit`| -1 | If set to a positive number, no more than `queue_job_limit` jobs from user `username` are submitted to the queue. This counts jobs from other KinBot jobs or any other application from the user and it is checked every 30 seconds. In fireworks mode this is the number of jobs submitted to the queue at the beginning of the simulation. |
+|`delete_intermediate_files`| `0`| Delete `chk`, `py` and `pbs` or `sbatch` files. Can be useful is disk space is limited. However, care must be taken. If for instance the `barrier_threshold` is increased, the deleted `chk` files will prevent the IRC calculations to proceed. Use this keyword wisely.|
+|`queue_job_limit`| `-1` | If set to a positive number, no more than `queue_job_limit` jobs from user `username` are submitted to the queue. This counts jobs from other KinBot jobs or any other application from the user and it is checked every 30 seconds. In fireworks mode this is the number of jobs submitted to the queue at the beginning of the simulation. |
 |`lpad_file`| `my_launchpad.yaml`| Only when using Fireworks. File with the necessary configuration to access the MongoDB server to manage FireWorks tasks. See examples below.|
 |`fworker_file`| `my_fworker.yaml`| Only when using Fireworks. File with the necessary configuration to set up a worker carrying out the FireWorks tasks. See examples below.|
 
