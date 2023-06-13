@@ -70,15 +70,25 @@ This is an example input:
 | `barrierless_saddle`  | `{}`  |  Only break specific bonds in the homolytic search. This is a dictionary written as {chemid1: [[atom1, atom2], [atom3, atom4], ...], [chemid2: [..]]} |
 | `barrierless_saddle_start`  | `2.0`  |  Starting distance for barrierless_saddle search. |
 | `barrierless_saddle_step`  | `0.2`  |  Step size for barrierless_saddle search. |
+| `homolytic_bonds`  | `{}`  |  UPDATE DESCRIPTION. |
 | `specific_reaction`  | `0`  |  Search for specific reaction in which user defined bonds are broken or formed based on the 'break_bonds' and 'form_bonds' parameters below. Feature is in testing/development. |
 | `break_bonds`  | `[]`  | Bond between atoms listed will be broken. (ex: `[2,5]` breaks the bond between atoms 2 and 5.) Atom numbering begins at index 0. |
 | `form_bonds`  | `[]`  | Bond between atoms listed will be formed. (ex: `[3,4]` forms the bond between atoms 3 and 4.) Atom numbering begins at index 0.
 | `barrier_threshold`  | `100.0`  | Maximum electronic energy (i.e., no ZPE is included) in kcal mol<sup>-1</sup> above which barriers are neglected and the search for products is terminated. |
-| `scan_step` | `30` | Number of scan points for reaction families where no geometry template is given but rather the TS is searched for via scanning the energy as a function of the bond length of two atoms
+| `hom_sci_threshold_add`  | `5.0`  | Additional energy over `barrier_threshold` specific to barrierless reactions. |
+| `scan_step` | `30` | Number of scan points for reaction families where no geometry template is given but rather the TS is searched for via scanning the energy as a function of the bond length of two atoms.
 | `pes` | `0` | `0`: search only for the reactions of the starting well, `1`: explore the full multiwell PES.
-| `simultaneous_kinbot` | `5` | Maximum number of simultaneous kinbot runs during a full pes search
-| `high_level` | `0` | `1`: run high-level (L2) optimizations and frequency calculations, `0`: the low-level (L1) results are used |
+| `simultaneous_kinbot` | `5` | Maximum number of simultaneous kinbot runs during a full pes search.
+| `high_level` | `0` | `1`: run high-level (L2) optimizations and frequency calculations, `0`: the low-level (L1) results are used. |
+| `calc_aie` | `0` | `1`: run calculations of ionic counterparts to compute Adiabatic Ionization energies, `0`: Do not run them. |
+
+## Parameters relevant to conformational search.
+
+| parameter  | default  | description  |
+|---|---|---|
 | `conformer_search` | `0` | `1`: perform conformational search, `0`: do not. |
+| `conf_grid` | `3` | The angular grid for dihedrals in the conformational search, angle = 360 / grid. |
+| `semi_emp_conformer_search` | `0` | Whether to carry out a semiempirical optimization prior to L1. |
 | `rotor_scan` | `0` | `1`: perform 1D hindered rotor scans, `0`: do not. |
 | `nrotation` | `12` | Number of energy evaluations along a 1D hindered rotor scan. |
 | `free_rotor_thrs` | `0.1` | Threshold to consider a rotor free. This is the maximum barrier in kcal/mol. |
@@ -86,7 +96,6 @@ This is an example input:
 | `me` | `0` | `1`: automatically run the master equation calculations, `0`: do not. | 
 | `rotation_restart` | `3` | Number of hindered internal rotor calculation restarts in case a lower energy point is found along a scan. |
 | `max_dihed` | `5` | Maximum number of diherals for which exhaustive conformation search is done. |
-| `conf_grid` | `3` | The angular grid for dihedrals in the conformational search, angle = 360 / grid. |
 | `random_conf` | `500` | Number of random conformers in case no exhaustive search is done. |
 | `multi_conf_tst`| `0` | Set up a multi-conformer TST calculation, useful for low-temperature, e.g., atmospheric chemistry. |
 | `multi_conf_tst_temp`| `300` | Temperature (in K) for which the conformers are considered if `multi_conf_tst` is active. |
@@ -104,7 +113,6 @@ This is an example input:
 | `ringrange` | `[3, 9]` | For cyclic transition states search for cycle sizes within this range. | 
 | `barrierless_saddle` | `{}` | Prescribe which bonds to be broken for which species to search for the `barrierless_saddle` channel in the following form: `{chemid1: [[atom1, atom2], [atom3, atom4], ...], [chemid2: [..]]}`. In this case for species 1 defined by the chemid two barrierless channels are searched for, the breaking of the `atom1 -- atom2` and `atom3 -- atom4` bonds. For species 2 further requests can be provided. Note that the family can only be requested once the chemids and the atom numbers are known, such as on a restart. |
 | `barrierless_saddle_start` | `2.0` | The starting distance for the scan in the `barrierless_saddle` family in Angstrom. |
-| `barrierless_saddle_step` | `0.2` | The step size for the scan in the `barrierless_saddle` family in Angstrom. |
 | `imagfreq_threshold` | `50.` | The largest imaginary frequency (need a positive number) that is still accepted as valid for minima. In the master equation the frequency is flipped, and a warning is given in the log file. |  
 
 Reaction types:
