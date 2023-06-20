@@ -425,6 +425,17 @@ Reaction types:
 
         *R~~~~~R*-R-H <== H-R~~~~~R=R
 
+* `bimol_disproportionation_R`
+
+        This is not an RMG class.
+          X                  X
+          |                  |
+        R=R  *R*-R-H <== H-R-R-R=R
+          |   |              | | 
+          Y   Z              Y Z
+
+        Like Intra_disproportionation_R, but the proximity of the two radicals leads to a bond breaking, and the formation of a double radical. 
+
 * `beta_delta`
 
         This is not an RMG class.
