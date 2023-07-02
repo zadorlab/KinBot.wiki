@@ -97,6 +97,7 @@ This is an example input:
 | `rotation_restart` | `3` | Number of hindered internal rotor calculation restarts in case a lower energy point is found along a scan. |
 | `max_dihed` | `5` | Maximum number of diherals for which exhaustive conformation search is done. |
 | `random_conf` | `500` | Number of random conformers in case no exhaustive search is done. |
+| `flat_ring_dih_angle` | `5.0` | If the dihedral angle between four atoms in a ring are smaller than this value (in degrees), that section of the ring is considered flat, and is not considered in the ring conformer search algorithm. |
 | `multi_conf_tst`| `0` | Set up a multi-conformer TST calculation, useful for low-temperature, e.g., atmospheric chemistry. |
 | `multi_conf_tst_temp`| `300` | Temperature (in K) for which the conformers are considered if `multi_conf_tst` is active. |
 | `multi_conf_tst_boltz`| `0.05` | Fractional abundance as in `exp(-E/RT)`, where `T` is `multi_conf_tst_temp`, above which a conformer is discarded. |
