@@ -92,6 +92,7 @@ This is an example input:
 | `rotor_scan` | `0` | `1`: perform 1D hindered rotor scans, `0`: do not. |
 | `nrotation` | `12` | Number of energy evaluations along a 1D hindered rotor scan. |
 | `free_rotor_thrs` | `0.1` | Threshold to consider a rotor free. This is the maximum barrier in kcal/mol. |
+| `flat_ring_dih_angle` | `5.0` | Threshold to consider a dihedral angle in a ring flat, in degrees. | 
 | `plot_hir_profiles` | `0` | Make figures of the HIR profiles |            
 | `me` | `0` | `1`: automatically run the master equation calculations, `0`: do not. | 
 | `rotation_restart` | `3` | Number of hindered internal rotor calculation restarts in case a lower energy point is found along a scan. |
