@@ -116,7 +116,7 @@ This is an example input:
 | `barrierless_saddle_start` | `2.0` | The starting distance for the scan in the `barrierless_saddle` family in Angstrom. |
 | `imagfreq_threshold` | `50.` | The largest imaginary frequency (need a positive number) that is still accepted as valid for minima. In the master equation the frequency is flipped, and a warning is given in the log file. |  
 
-## Reaction types:
+## Reaction types
 * `intra_H_migration`
         
         This is an RMG class.
