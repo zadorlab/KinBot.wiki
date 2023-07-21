@@ -39,6 +39,9 @@ This is an example input:
 }
 ```
 
+## Restart
+While KinBot is fully restartable, some parameters cannot be changed upon restart without compromising the calculations. These are marked with an asterisk (*). 
+
 ## General Parameters
 
 | parameter  | default  | description  |
@@ -50,13 +53,13 @@ This is an example input:
 
 | parameter  | default   | description  |
 |---|---|---|
-|  `smiles`  | N/A  | [SMILES](https://en.wikipedia.org/wiki/Simplified_molecular-input_line-entry_system) of the starting well. Required if no structure is given.   |
-| `structure`  | N/A  | Required if no smiles is given  | Structure of the starting well written in one vector in which each atom occupies four consecutive elements: the atom symbol followed by the x, the y and the z Cartesian coordinates of the atom.  |
-| `charge`  | 0  | Charge of the PES. |
-| `mult`  | N/A | Multiplicity of the PES. 1 is singlet, 2 is doublet, etc.  |
+|  `smiles` * | N/A  | [SMILES](https://en.wikipedia.org/wiki/Simplified_molecular-input_line-entry_system) of the starting well. Required if no structure is given.   |
+| `structure` * | N/A  | Required if no smiles is given  | Structure of the starting well written in one vector in which each atom occupies four consecutive elements: the atom symbol followed by the x, the y and the z Cartesian coordinates of the atom.  |
+| `charge` * | 0  | Charge of the PES. |
+| `mult` * | N/A | Multiplicity of the PES. 1 is singlet, 2 is doublet, etc.  |
 | `bimol`  | 0 | Whether or not the starting point is a bimolecular reaction. (under development)  |
 
-## Request Actions Taken by KinBot
+## Request actions taken by KinBot
 
 | parameter  | default  | description  |
 |---|---|---|
@@ -67,10 +70,10 @@ This is an example input:
 | `skip_chemids` | `["none"]` | List of chemids to skip KinBot runs of during PES calculations. If 'none' is put in the list then all of the chemids generated during a PES calculation for KinBot runs will be submitted. Skipped chemids should be entered as strings, e.g., `["842282702691721350181", "842282832261801180571"]`. |
 | `keep_chemids` | `["none"]` | List of chemids to keep and run KinBot for during PES calculations. If 'none' is put in the list then all of the chemids generated during a PES calculation for KinBot runs will be submitted. The selected chemids should be entered as strings, e.g., `["842282702691721350181", "842282832261801180571"]`. This mode of calculations is meaningful and useful when an L1 PES is completed, but it is desired to run further calculations on a subset of these wells only. |
 | `variational`  | `0`  |  Whether to perform variational calculations for the homolytic scissions. |
-| `barrierless_saddle`  | `{}`  |  Only break specific bonds in the homolytic search. This is a dictionary written as {chemid1: [[atom1, atom2], [atom3, atom4], ...], [chemid2: [..]]} |
+| `barrierless_saddle`  | `{}`  |  Only break specific bonds in the homolytic search. This is a dictionary written as `{chemid1: [[atom1, atom2], [atom3, atom4], ...], [chemid2: [..]]}` |
 | `barrierless_saddle_start`  | `2.0`  |  Starting distance for barrierless_saddle search. |
 | `barrierless_saddle_step`  | `0.2`  |  Step size for barrierless_saddle search. |
-| `homolytic_bonds`  | `{}`  |  UPDATE DESCRIPTION. |
+| `homolytic_bonds`  | `{}`  |  For species `sp` include homolytic scission between atoms `a` and `b` (zero-indexed), the syntax is {"chemid of sp": [[a, b]]}. Several species and several bonds per species can be included. |
 | `specific_reaction`  | `0`  |  Search for specific reaction in which user defined bonds are broken or formed based on the 'break_bonds' and 'form_bonds' parameters below. Feature is in testing/development. |
 | `break_bonds`  | `[]`  | Bond between atoms listed will be broken. (ex: `[2,5]` breaks the bond between atoms 2 and 5.) Atom numbering begins at index 0. |
 | `form_bonds`  | `[]`  | Bond between atoms listed will be formed. (ex: `[3,4]` forms the bond between atoms 3 and 4.) Atom numbering begins at index 0.
