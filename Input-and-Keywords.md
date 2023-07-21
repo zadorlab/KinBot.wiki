@@ -57,7 +57,7 @@ While KinBot is fully restartable, some parameters cannot be changed upon restar
 | `structure` * | N/A  | Required if no smiles is given  | Structure of the starting well written in one vector in which each atom occupies four consecutive elements: the atom symbol followed by the x, the y and the z Cartesian coordinates of the atom.  |
 | `charge` * | 0  | Charge of the PES. |
 | `mult` * | N/A | Multiplicity of the PES. 1 is singlet, 2 is doublet, etc.  |
-| `bimol`  | 0 | Whether or not the starting point is a bimolecular reaction. (under development)  |
+| `bimol` * | 0 | Whether or not the starting point is a bimolecular reaction. (under development)  |
 
 ## Request actions taken by KinBot
 
@@ -71,8 +71,8 @@ While KinBot is fully restartable, some parameters cannot be changed upon restar
 | `keep_chemids` | `["none"]` | List of chemids to keep and run KinBot for during PES calculations. If 'none' is put in the list then all of the chemids generated during a PES calculation for KinBot runs will be submitted. The selected chemids should be entered as strings, e.g., `["842282702691721350181", "842282832261801180571"]`. This mode of calculations is meaningful and useful when an L1 PES is completed, but it is desired to run further calculations on a subset of these wells only. |
 | `variational`  | `0`  |  Whether to perform variational calculations for the homolytic scissions. |
 | `barrierless_saddle`  | `{}`  |  Only break specific bonds in the homolytic search. This is a dictionary written as `{chemid1: [[atom1, atom2], [atom3, atom4], ...], [chemid2: [..]]}` |
-| `barrierless_saddle_start`  | `2.0`  |  Starting distance for barrierless_saddle search. |
-| `barrierless_saddle_step`  | `0.2`  |  Step size for barrierless_saddle search. |
+| `barrierless_saddle_start` * | `2.0`  |  Starting distance for barrierless_saddle search. |
+| `barrierless_saddle_step` * | `0.2`  |  Step size for barrierless_saddle search. |
 | `homolytic_bonds`  | `{}`  |  For species `sp` include homolytic scission between atoms `a` and `b` (zero-indexed), the syntax is {"chemid of sp": [[a, b]]}. Several species and several bonds per species can be included. |
 | `specific_reaction`  | `0`  |  Search for specific reaction in which user defined bonds are broken or formed based on the 'break_bonds' and 'form_bonds' parameters below. Feature is in testing/development. |
 | `break_bonds`  | `[]`  | Bond between atoms listed will be broken. (ex: `[2,5]` breaks the bond between atoms 2 and 5.) Atom numbering begins at index 0. |
@@ -80,7 +80,7 @@ While KinBot is fully restartable, some parameters cannot be changed upon restar
 | `barrier_threshold`  | `100.0`  | Maximum electronic energy (i.e., no ZPE is included) in kcal mol<sup>-1</sup> above which barriers are neglected and the search for products is terminated. |
 | `hom_sci_threshold_add`  | `5.0`  | Additional energy over `barrier_threshold` specific to barrierless reactions. |
 | `scan_step` | `30` | Number of scan points for reaction families where no geometry template is given but rather the TS is searched for via scanning the energy as a function of the bond length of two atoms.
-| `pes` | `0` | `0`: search only for the reactions of the starting well, `1`: explore the full multiwell PES.
+| `pes` * | `0` | `0`: search only for the reactions of the starting well, `1`: explore the full multiwell PES.
 | `simultaneous_kinbot` | `5` | Maximum number of simultaneous kinbot runs during a full pes search.
 | `high_level` | `0` | `1`: run high-level (L2) optimizations and frequency calculations, `0`: the low-level (L1) results are used. |
 | `calc_aie` | `0` | `1`: run calculations of ionic counterparts to compute Adiabatic Ionization energies, `0`: Do not run them. |
@@ -90,17 +90,17 @@ While KinBot is fully restartable, some parameters cannot be changed upon restar
 | parameter  | default  | description  |
 |---|---|---|
 | `conformer_search` | `0` | `1`: perform conformational search, `0`: do not. |
-| `conf_grid` | `3` | The angular grid for dihedrals in the conformational search, angle = 360 / grid. |
+| `conf_grid` * | `3` | The angular grid for dihedrals in the conformational search, angle = 360 / grid. |
 | `semi_emp_conformer_search` | `0` | Whether to carry out a semiempirical optimization prior to L1. |
 | `rotor_scan` | `0` | `1`: perform 1D hindered rotor scans, `0`: do not. |
-| `nrotation` | `12` | Number of energy evaluations along a 1D hindered rotor scan. |
+| `nrotation` * | `12` | Number of energy evaluations along a 1D hindered rotor scan. |
 | `free_rotor_thrs` | `0.1` | Threshold to consider a rotor free. This is the maximum barrier in kcal/mol. |
 | `plot_hir_profiles` | `0` | Make figures of the HIR profiles |            
 | `me` | `0` | `1`: automatically run the master equation calculations, `0`: do not. | 
 | `rotation_restart` | `3` | Number of hindered internal rotor calculation restarts in case a lower energy point is found along a scan. |
-| `max_dihed` | `5` | Maximum number of diherals for which exhaustive conformation search is done. |
-| `random_conf` | `500` | Number of random conformers in case no exhaustive search is done. |
-| `flat_ring_dih_angle` | `5.0` | If the dihedral angle between four atoms in a ring are smaller than this value (in degrees), then that section of the ring is considered flat, and is not considered in the ring conformer search algorithm. |
+| `max_dihed` * | `5` | Maximum number of diherals for which exhaustive conformation search is done. |
+| `random_conf` * | `500` | Number of random conformers in case no exhaustive search is done. |
+| `flat_ring_dih_angle` * | `5.0` | If the dihedral angle between four atoms in a ring are smaller than this value (in degrees), then that section of the ring is considered flat, and is not considered in the ring conformer search algorithm. |
 | `multi_conf_tst`| `0` | Set up a multi-conformer TST calculation, useful for low-temperature, e.g., atmospheric chemistry. |
 | `multi_conf_tst_temp`| `300` | Temperature (in K) for which the conformers are considered if `multi_conf_tst` is active. |
 | `multi_conf_tst_boltz`| `0.05` | Fractional abundance as in `exp(-E/RT)`, where `T` is `multi_conf_tst_temp`, above which a conformer is discarded. |
