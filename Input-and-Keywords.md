@@ -125,11 +125,14 @@ While KinBot is fully restartable, some parameters cannot be changed upon restar
 |---|---|---|
 | `pp_length`  | `{"H": [0.1], "O": [0.1], "N": [0.1], "C":[0.1]}`  | Distances (in Bohr) between the pivot point and the atom used to define the reaction coordinate at short reaction-coordinate distances. |
 | `vrc_tst_scan_parameters` | `{"start": 2.0}` | Starting distance (Angstrom) for the VRC TST 1D correction. If the distance is smaller than the bond-length to scan, start becomes the initial-bond-length. |
-||`{"step": 0.1}`| Step (Angstrom) between the distances of the VRC TST scan. |
-||`{"stop": 20.0}`| Last distance (Angstrom) between  of the VRC TST scan. |
-||`{"distances": None}`| List of distance (Angstrom) to use for the VRC TST scan. Overides `step` and `stop`. |
+||`{"step": 0.1}`| Step (Angstrom) between the distances of the VRC TST 1D correction. |
+||`{"stop": 20.0}`| Last distance (Angstrom) between  of the VRC TST 1D correction. |
+||`{"distances": None}`| List of distance (Angstrom) to use for the VRC TST 1D correction. Overides `step` and `stop`. |
 ||`{"molpro_key": "VTS_energy"}`| Variable name from which the Molpro energy will be recovered.|
-|| `{"molpro_tpl"}: "{kb_path}/tpl/molpro_calc.tpl"`| Path of molpro template to be used for VRC TST scan. A basic internal template will be used if not provided.|
+|| `{"molpro_tpl"}: "{kb_path}/tpl/molpro_calc.tpl"`| Path of molpro template to be used for VRC TST 1D correction. A basic internal template will be used if not provided.|
+|`vrc_tst_scan_methods`|`{"L1": "ub3lyp",
+                "L2": "ub3lyp", 
+                "L3": ["uwb97xd","ccsd(t)"]}`| Methods to be used for the different level of the VRC-TST 1D correction. The first element in the `L3` list should be the VRC-TST sampling level, while the second element should be the highest affordable level of theory. `L3` calculations are currently carried-out with Molpro only. The `molpro_tpl` will be used to prepare the input. Possible values for L3 currently are `b3lyp`, `ub3lyp`, `wb97xd`, `uwb97xd`, `ccsd(t)` (automatically uses f12 approximation), `caspt2(x,y)` with `x` being the number of unpaired electrons and `y` the number of active orbitals.
 
 ## Reaction types
 * `intra_H_migration`
