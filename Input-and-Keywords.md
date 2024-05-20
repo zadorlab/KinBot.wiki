@@ -129,13 +129,17 @@ While KinBot is fully restartable, some parameters cannot be changed upon restar
 ||`{"stop": 20.0}`| Last distance (Angstrom) between  of the VRC TST 1D correction. |
 ||`{"distances": None}`| List of distance (Angstrom) to use for the VRC TST 1D correction. Overides `step` and `stop`. |
 ||`{"molpro_key": "VTS_energy"}`| Variable name from which the Molpro energy will be recovered.|
-|| `{"molpro_tpl"}: "{kb_path}/tpl/molpro_calc.tpl"`| Path of molpro template to be used for VRC TST 1D correction. A basic internal template will be used if not provided.|
+|| `{"molpro_tpl": "{kb_path}/tpl/molpro_calc.tpl"}`| Path of molpro template to be used for VRC TST 1D correction. A basic internal template will be used if not provided.|
 |`vrc_tst_scan_methods`|`{"L1": "ub3lyp"}`| Method to be used for the `L1` level of the VRC-TST 1D correction. Should be the cheapest to provide L2 initial guess.|
 ||`{"L2": "ub3lyp"}`|Method to be used for the `L2` level of the VRC-TST 1D correction. Should converge to accurate geometries to provide for subsequent `L3` initial guess.| 
 ||`{"L3": ["uwb97xd","ccsd(t)"]}`| Methods to be used for `L3` level of the VRC-TST 1D correction. The first element should be the VRC-TST sampling level, while the second element should be the highest affordable level of theory. `L3` calculations are currently carried-out with Molpro only. The `molpro_tpl` will be used to prepare the input. Possible values for L3 currently are `b3lyp`, `ub3lyp`, `wb97xd`, `uwb97xd`, `ccsd(t)` (automatically uses f12 approximation), `caspt2(x,y)` with `x` being the number of unpaired electrons and `y` the number of active orbitals.|
 |`vrc_tst_scan_basis`|`{"L1": "6-31G"}`| Basis set to be used for the `L1` level of the VRC-TST 1D correction. Should be the cheapest to provide L2 initial guess.|
 ||`{"L2": "6-311++G(d,p)"}`|Basis set to be used for the `L2` level of the VRC-TST 1D correction. Should converge to accurate geometries to provide for subsequent `L3` initial guess.| 
 ||`{"L3": ["cc-pVDZ","aug-cc-pVTZ"]}`| Basis sets to be used for `L3` level of the VRC-TST 1D correction. The first element should be the VRC-TST sampling level, while the second element should be the highest affordable basis set. `L3` calculations are currently carried-out with Molpro only. The `molpro_tpl` will be used to prepare the input.|
+| `pp_next_to_atom` | `[1.5, 6]` | Bracket of distances (Angstrom) for which to use the internal `pp_next_to_atom` procedure. Geometric placement is automatic and depends on the valence of the reactive atoms.|
+| `pp_next_to_atom` | `[1.5, 6]` | Bracket of distances (Angstrom) for which to use the internal `pp_next_to_atom` procedure. Geometric placement is automatic and depends on the valence of the reactive atoms.|
+| `pp_on_atom` | `[5.0, 12.0]` | Bracket of distances (Angstrom) for which to use the internal `pp_on_atom` procedure. Should overlap with `pp_next_to_atom` distances.|
+
 
 ## Reaction types
 * `intra_H_migration`
