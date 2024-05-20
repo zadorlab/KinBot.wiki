@@ -119,6 +119,15 @@ While KinBot is fully restartable, some parameters cannot be changed upon restar
 | `barrierless_saddle_start` | `2.0` | The starting distance for the scan in the `barrierless_saddle` family in Angstrom. |
 | `imagfreq_threshold` | `50.` | The largest imaginary frequency (need a positive number) that is still accepted as valid for minima. In the master equation the frequency is flipped, and a warning is given in the log file. |  
 
+## Parameters relevant to variational reaction coordinates.
+
+| parameter  | default  | description  |
+| pp_length  | {'H': [0.1], 'O': [0.1], 'N': [0.1], 'C':[0.1]}  | Distances (in Bohr) between the pivot point and the atom used to define the reaction coordinate at short reaction-coordinate distances. |
+| vrc_tst_scan_parameters | {'start': 2.0}| Starting distance (Angstrom) for the VRC TST 1D correction. If the distance is smaller than the bond-length to scan, start becomes the initial-bond-length. |
+||{'step': 0.1}| Step (Angstrom) between the distances of the VRC TST scan. |
+||{'stop': 20.0}| Last distance (Angstrom) between  of the VRC TST scan. |
+||{'distances': []}| List of distance (Angstrom) to use for the VRC TST scan. Overides `step` and `stop` |
+
 ## Reaction types
 * `intra_H_migration`
         
