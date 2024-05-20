@@ -123,11 +123,13 @@ While KinBot is fully restartable, some parameters cannot be changed upon restar
 
 | parameter  | default  | description  |
 |---|---|---|
-| `pp_length`  | `{'H': [0.1], 'O': [0.1], 'N': [0.1], 'C':[0.1]}`  | Distances (in Bohr) between the pivot point and the atom used to define the reaction coordinate at short reaction-coordinate distances. |
-| `vrc_tst_scan_parameters` | `{'start': 2.0}` | Starting distance (Angstrom) for the VRC TST 1D correction. If the distance is smaller than the bond-length to scan, start becomes the initial-bond-length. |
-||`{'step': 0.1}`| Step (Angstrom) between the distances of the VRC TST scan. |
-||`{'stop': 20.0}`| Last distance (Angstrom) between  of the VRC TST scan. |
-||`{'distances': []}`| List of distance (Angstrom) to use for the VRC TST scan. Overides `step` and `stop` |
+| `pp_length`  | `{"H": [0.1], "O": [0.1], "N": [0.1], "C":[0.1]}`  | Distances (in Bohr) between the pivot point and the atom used to define the reaction coordinate at short reaction-coordinate distances. |
+| `vrc_tst_scan_parameters` | `{"start": 2.0}` | Starting distance (Angstrom) for the VRC TST 1D correction. If the distance is smaller than the bond-length to scan, start becomes the initial-bond-length. |
+||`{"step": 0.1}`| Step (Angstrom) between the distances of the VRC TST scan. |
+||`{"stop": 20.0}`| Last distance (Angstrom) between  of the VRC TST scan. |
+||`{"distances": None}`| List of distance (Angstrom) to use for the VRC TST scan. Overides `step` and `stop`. |
+||`{"molpro_key": "VTS_energy"}`| Variable name from which the Molpro energy will be recovered.|
+|| `{"molpro_tpl"}: "{kb_path}/tpl/molpro_calc.tpl"||
 
 ## Reaction types
 * `intra_H_migration`
