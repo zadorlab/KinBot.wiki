@@ -129,7 +129,7 @@ While KinBot is fully restartable, some parameters cannot be changed upon restar
 ||`{"stop": 20.0}`| Last distance (Angstrom) between  of the VRC TST scan. |
 ||`{"distances": None}`| List of distance (Angstrom) to use for the VRC TST scan. Overides `step` and `stop`. |
 ||`{"molpro_key": "VTS_energy"}`| Variable name from which the Molpro energy will be recovered.|
-|| `{"molpro_tpl"}: "{kb_path}/tpl/molpro_calc.tpl"||
+|| `{"molpro_tpl"}: "{kb_path}/tpl/molpro_calc.tpl"`| Path of molpro template to be used for VRC TST scan. A basic internal template will be used if not provided.|
 
 ## Reaction types
 * `intra_H_migration`
