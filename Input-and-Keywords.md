@@ -136,9 +136,9 @@ While KinBot is fully restartable, some parameters cannot be changed upon restar
 |`vrc_tst_scan_basis`|`{"L1": "6-31G"}`| Basis set to be used for the `L1` level of the VRC-TST 1D correction. Should be the cheapest to provide L2 initial guess.|
 ||`{"L2": "6-311++G(d,p)"}`|Basis set to be used for the `L2` level of the VRC-TST 1D correction. Should converge to accurate geometries to provide for subsequent `L3` initial guess.| 
 ||`{"L3": ["cc-pVDZ","aug-cc-pVTZ"]}`| Basis sets to be used for `L3` level of the VRC-TST 1D correction. The first element should be the VRC-TST sampling level, while the second element should be the highest affordable basis set. `L3` calculations are currently carried-out with Molpro only. The `molpro_tpl` will be used to prepare the input.|
-| `pp_next_to_atom` | `[1.5, 6]` | Bracket of distances (Angstrom) for which to use the internal `pp_next_to_atom` procedure. Geometric placement is automatic and depends on the valence of the reactive atoms.|
-| `pp_next_to_atom` | `[1.5, 6]` | Bracket of distances (Angstrom) for which to use the internal `pp_next_to_atom` procedure. Geometric placement is automatic and depends on the valence of the reactive atoms.|
+| `pp_oriented` | `[1.5, 6]` | Bracket of distances (Angstrom) for which to use the internal `pp_oriented` procedure. Geometric placement of pivot points is automatic and depends on the valence of the reactive atoms.|
 | `pp_on_atom` | `[5.0, 12.0]` | Bracket of distances (Angstrom) for which to use the internal `pp_on_atom` procedure. Should overlap with `pp_next_to_atom` distances.|
+|`pp_on_COM`| `10.0` | Minimum distance (in Angstrom) from which to place a single pivot point on the center of mass of each fragment. Should overlap with `pp_on_atom` distances.|
 
 
 ## Reaction types
