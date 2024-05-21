@@ -123,7 +123,6 @@ While KinBot is fully restartable, some parameters cannot be changed upon restar
 
 | parameter  | default  | description  |
 |---|---|---|
-| `pp_length`  | `{"H": [0.1], "O": [0.1], "N": [0.1], "C":[0.1]}`  | Distances (in Bohr) between the pivot point and the atom used to define the reaction coordinate at short reaction-coordinate distances. |
 | `vrc_tst_scan_parameters` | `{"start": 2.0}` | Starting distance (Angstrom) for the VRC TST 1D correction. If the distance is smaller than the bond-length to scan, start becomes the initial-bond-length. |
 ||`{"step": 0.1}`| Step (Angstrom) between the distances of the VRC TST 1D correction. |
 ||`{"stop": 20.0}`| Last distance (Angstrom) between  of the VRC TST 1D correction. |
@@ -136,8 +135,9 @@ While KinBot is fully restartable, some parameters cannot be changed upon restar
 |`vrc_tst_scan_basis`|`{"L1": "6-31G"}`| Basis set to be used for the `L1` level of the VRC-TST 1D correction. Should be the cheapest to provide L2 initial guess.|
 ||`{"L2": "6-311++G(d,p)"}`|Basis set to be used for the `L2` level of the VRC-TST 1D correction. Should converge to accurate geometries to provide for subsequent `L3` initial guess.| 
 ||`{"L3": ["cc-pVDZ","aug-cc-pVTZ"]}`| Basis sets to be used for `L3` level of the VRC-TST 1D correction. The first element should be the VRC-TST sampling level, while the second element should be the highest affordable basis set. `L3` calculations are currently carried-out with Molpro only. The `molpro_tpl` will be used to prepare the input.|
-|`rotdPy_inputs`| None | Creates the RotdPy inputs for barrierless reactions. The argument must be a dictionary. Key: chemid of the KinBot well. Value: List containing two strings. The first string is the name of a reaction instance (or TS name), while the second is the name of the bimolecular product (as found in the KinBot summary file). |
+|`rotdPy_inputs`| None | Creates the RotdPy inputs for barrierless reactions. The argument must be a dictionary. Key: Chemid of the KinBot well. Value: List containing two strings. The first string is the name of a reaction instance (or TS name), while the second is the name of the bimolecular product (as found in the KinBot summary file). |
 | `pp_oriented` | `[1.5, 6]` | Bracket of distances (Angstrom) for which to use the internal `pp_oriented` procedure. Geometric placement of pivot points is automatic and depends on the valence of the reactive atoms.|
+| `pp_length`  | `{"H": [0.1], "O": [0.1], "N": [0.1], "C":[0.1]}`  | Distances (in Bohr) between the pivot point and the atom used to define the reaction coordinate during the `pp_oriented` procedure. |
 | `pp_on_atom` | `[5.0, 12.0]` | Bracket of distances (Angstrom) for which to use the internal `pp_on_atom` procedure. Should overlap with `pp_oriented` distances.|
 |`pp_on_COM`| `10.0` | Minimum distance (in Angstrom) from which to place a single pivot point on the center of mass of each fragment. Should overlap with `pp_on_atom` distances.|
 
