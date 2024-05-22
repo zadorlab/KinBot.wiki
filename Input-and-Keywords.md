@@ -123,7 +123,8 @@ While KinBot is fully restartable, some parameters cannot be changed upon restar
 
 | parameter  | default  | description  |
 |---|---|---|
-| `vrc_tst_scan_parameters` | `{"start": 2.0}` | Starting distance (Angstrom) for the VRC-TST 1D correction. If the distance is smaller than the bond length to scan, start becomes the initial-bond-length. |
+| `vrc_tst_scan_parameters` |see below |A dictionary with elements controlling the properties of the scan.|
+|| `{"start": 2.0}` | Starting distance (Angstrom) for the VRC-TST 1D correction. If the distance is smaller than the bond length to scan, start becomes the initial-bond-length. |
 ||`{"step": 0.1}`| Step (Angstrom) between the distances of the VRC-TST 1D correction. |
 ||`{"stop": 20.0}`| Last distance (Angstrom) between  of the VRC-TST 1D correction. |
 ||`{"distances": None}`| List of distances (Angstrom) to use for the VRC-TST 1D correction. Overrides `step` and `stop`. |
