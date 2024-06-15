@@ -2,7 +2,8 @@
 
 * [General Parameters](##general-parameters)
 * [Reactant Information](#reactant-information)
-* [Request Actions Taken by KinBot](#request-actions-taken-by-kinbot)
+* [Request Actions](#request-actions)
+* [Conformational Search](#conformational-search)
 * [Keywords Controlling the Quantum Chemical Calculations](#keywords-controlling-the-quantum-chemical-calculations)
 * [Computational Environment](#computational-environment)
 * [Parameters Controlling the Master Equation Calculations](#parameters-controlling-the-master-equation-calculations)
@@ -59,7 +60,7 @@ While KinBot is fully restartable, some parameters cannot be changed upon restar
 | `mult` * | N/A | Multiplicity of the PES. 1 is singlet, 2 is doublet, etc.  |
 | `bimol` * | 0 | Whether or not the starting point is a bimolecular reaction. (under development)  |
 
-## Request actions taken by KinBot
+## Request actions
 
 | parameter  | default  | description  |
 |---|---|---|
@@ -85,7 +86,7 @@ While KinBot is fully restartable, some parameters cannot be changed upon restar
 | `high_level` | `0` | `1`: run high-level (L2) optimizations and frequency calculations, `0`: the low-level (L1) results are used. |
 | `calc_aie` | `0` | `1`: run calculations of ionic counterparts to compute Adiabatic Ionization energies, `0`: Do not run them. |
 
-## Parameters relevant to conformational search.
+## Conformational search
 
 | parameter  | default  | description  |
 |---|---|---|
@@ -119,7 +120,7 @@ While KinBot is fully restartable, some parameters cannot be changed upon restar
 | `barrierless_saddle_start` | `2.0` | The starting distance for the scan in the `barrierless_saddle` family in Angstrom. |
 | `imagfreq_threshold` | `50.` | The largest imaginary frequency (need a positive number) that is still accepted as valid for minima. In the master equation the frequency is flipped, and a warning is given in the log file. |  
 
-## Parameters relevant to variable reaction coordinate transition state theory (VRC-TST) calculations.
+## Variable reaction coordinate transition state theory (VRC-TST) calculations.
 
 | parameter  | default  | description  |
 |---|---|---|
