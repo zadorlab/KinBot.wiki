@@ -86,57 +86,11 @@ While KinBot is fully restartable, some parameters cannot be changed upon restar
 | `high_level` | `0` | `1`: run high-level (L2) optimizations and frequency calculations, `0`: the low-level (L1) results are used. |
 | `calc_aie` | `0` | `1`: run calculations of ionic counterparts to compute Adiabatic Ionization energies, `0`: Do not run them. |
 
-## Conformational search
+## [Conformational Search](https://github.com/zadorlab/KinBot/wiki/Conformational-Search)
 
-| parameter  | default  | description  |
-|---|---|---|
-| `conformer_search` | `0` | `1`: perform conformational search, `0`: do not. |
-| `conf_grid` * | `3` | The angular grid for dihedrals in the conformational search, angle = 360 / grid. |
-| `semi_emp_conformer_search` | `0` | Whether to carry out a semiempirical optimization prior to L1. |
-| `rotor_scan` | `0` | `1`: perform 1D hindered rotor scans, `0`: do not. |
-| `nrotation` * | `12` | Number of energy evaluations along a 1D hindered rotor scan. |
-| `free_rotor_thrs` | `0.1` | Threshold to consider a rotor free. This is the maximum barrier in kcal/mol. |
-| `plot_hir_profiles` | `0` | Make figures of the HIR profiles |            
-| `me` | `0` | `1`: automatically run the master equation calculations, `0`: do not. | 
-| `rotation_restart` | `3` | Number of hindered internal rotor calculation restarts in case a lower energy point is found along a scan. |
-| `max_dihed` * | `5` | Maximum number of diherals for which exhaustive conformation search is done. |
-| `random_conf` * | `500` | Number of random conformers in case no exhaustive search is done. |
-| `flat_ring_dih_angle` * | `5.0` | If the dihedral angle between four atoms in a ring are smaller than this value (in degrees), then that section of the ring is considered flat, and is not considered in the ring conformer search algorithm. |
-| `multi_conf_tst`| `0` | Set up a multi-conformer TST calculation, useful for low-temperature, e.g., atmospheric chemistry. |
-| `multi_conf_tst_temp`| `300` | Temperature (in K) for which the conformers are considered if `multi_conf_tst` is active. |
-| `multi_conf_tst_boltz`| `0.05` | Fractional abundance as in `exp(-E/RT)`, where `T` is `multi_conf_tst_temp`, above which a conformer is discarded. |
-| `print_conf`| `0` | If set to `1`, KinBot prints the list of unique conformers into the log file. Can take longer on restarts in case of many conformers. If `multi_conf_tst` is `1`, it is always printed. Note that in that case only the ones determined by `multi_conf_tst_temp` and `multi_conf_tst_boltz` are considered. |
-| `min_bond_break` | `2` | In the combinatorial reaction search, this parameter specifies the minimum number of bonds to be broken per reaction. |
-| `max_bond_break` | `3` | In the combinatorial reaction search, this parameter specifies the maximum number of bonds to be broken per reaction. |
-| `comb_molec` | `1` | In the combinatorial reaction search, allow for molecular pathways. |
-| `comb_rad` | `1` | In the combinatorial reaction search, allow for radical pathways. |
-| `comb_lone` | `1` | In the combinatorial reaction search, allow for reactions involving lone electron pairs. |
-| `comb_pi` | `1` | In the combinatorial reaction search, allow for reactions involving pi-electrons. |
-| `break_valence` | `1` | In the combinatorial reaction search, allow for atom valences to be altered. |
-| `one_reaction_comb` | `0` | Search for a specific reaction using the combinatorial algorithm. |
-| `one_reaction_fam` | `0` | Search for a specific reactions using the reaction family algorithm. |
-| `ringrange` | `[3, 9]` | For cyclic transition states search for cycle sizes within this range. | 
-| `barrierless_saddle` | `{}` | Prescribe which bonds to be broken for which species to search for the `barrierless_saddle` channel in the following form: `{chemid1: [[atom1, atom2], [atom3, atom4], ...], [chemid2: [..]]}`. In this case for species 1 defined by the chemid two barrierless channels are searched for, the breaking of the `atom1 -- atom2` and `atom3 -- atom4` bonds. For species 2 further requests can be provided. Note that the family can only be requested once the chemids and the atom numbers are known, such as on a restart. |
-| `barrierless_saddle_start` | `2.0` | The starting distance for the scan in the `barrierless_saddle` family in Angstrom. |
-| `imagfreq_threshold` | `50.` | The largest imaginary frequency (need a positive number) that is still accepted as valid for minima. In the master equation the frequency is flipped, and a warning is given in the log file. |  
+## [Variable reaction coordinate transition state theory (VRC-TST) calculations](https://github.com/zadorlab/KinBot/wiki/Variable-reaction-coordinate-transition-state-theory-(VRC%E2%80%90TST)-calculations).
 
-## Variable reaction coordinate transition state theory (VRC-TST) calculations.
 
-| parameter  | default  | description  |
-|---|---|---|
-|`vrc_tst_scan`|`{}`|A dictionary describing the rections to be considered for VRC-TST. The keys are the chemids of the wells for which scans to be made, and the value is a list. Each element of the list is the name of the reaction. E.g., `"vrc_tst_scan": {"1022904475485954882032": ["1022904475485954882032_hom_sci_3_14", "1022904475485954882032_hom_sci_5_6"]}`.
-|`vrc_tst_scan_method`| `"ub3lyp"` | Level of theory for optimizing the separated fragments and the geometries along the scan coordinate.|
-|`vrc_tst_scan_basis`| `"6-31+G(d)"` | Basis set for optimizing the separated fragments and the geometries along the scan coordinate.|
-|`vrc_tst_active_space`|`"minimal"` | Active space for CAS calculation, can be `"minimal"`, '"automatic"' or the user can provide a list of two values, the number of active electrons and orbitals, respectively.|
-|`vrc_tst_scan_points`| `[[2.5, 20.0, 0.2]]` | List of distances in units of Angstrom for the scan. Distances can be provided as an explicit flat list, or as a nested list, where each element defines the start, end, and stepsize. If more than one elements are present in the nested list, their union is used. |
-|`vrc_tst_scan_molpro_key` | `[]`| The list of keys to read the Molpro results. |
-| `vrc_tst_scan_molpro_tpl`| `""` | Molpro template for the correction potential. |
-|`vrc_tst_scan_deviation` | `100.0` | RMSD value to prevent too sudden reorientation along scanned bond. | 
-|`rotdPy_inputs`| None | Creates the RotdPy inputs for barrierless reactions. The argument must be a dictionary. Key: Chemid of the KinBot well. Value: List containing two strings. The first string is the name of a reaction instance (or TS name), while the second is the name of the bimolecular product (as found in the KinBot summary file). |
-| `pp_oriented` | `[1.5, 6]` | Bracket of distances (Angstrom) for which to use the internal `pp_oriented` procedure. Geometric placement of pivot points is automatic and depends on the valence of the reactive atoms.|
-| `pp_length`  | `{"H": [0.1], "O": [0.1], "N": [0.1], "C":[0.1]}`  | Distances (in Bohr) between the pivot point and the atom used to define the reaction coordinate during the `pp_oriented` procedure. |
-| `pp_on_atom` | `[5.0, 12.0]` | Bracket of distances (Angstrom) for which to use the internal `pp_on_atom` procedure. Should overlap with `pp_oriented` distances.|
-|`pp_on_COM`| `10.0` | Minimum distance (in Angstrom) from which to place a single pivot point on the center of mass of each fragment. Should overlap with `pp_on_atom` distances.|
 
 
 ## Reaction types
