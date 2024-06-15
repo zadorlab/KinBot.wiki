@@ -127,7 +127,7 @@ While KinBot is fully restartable, some parameters cannot be changed upon restar
 |`vrc_tst_scan_method`| `"ub3lyp"` | Level of theory for optimizing the separated fragments and the geometries along the scan coordinate.|
 |`vrc_tst_scan_basis`| `"6-31+G(d)"` | Basis set for optimizing the separated fragments and the geometries along the scan coordinate.|
 |`vrc_tst_active_space`|`"minimal"` | Active space for CAS calculation, can be `"minimal"`, '"automatic"' or the user can provide a list of two values, the number of active electrons and orbitals, respectively.|
-|`vrc_tst_scan_points`| `list(np.arange(2.5, 20.0, 0.2))` | List of distances in units of Angstrom for the scan. |
+|`vrc_tst_scan_points`| `[[2.5, 20.0, 0.2]]` | List of distances in units of Angstrom for the scan. Distances can be provided as an explicit flat list, or as a nested list, where each element defines the start, end, and stepsize. If more than one elements are present in the nested list, their union is used. |
 |`vrc_tst_scan_molpro_key` | `[]`| The list of keys to read the Molpro results. |
 | `vrc_tst_scan_molpro_tpl`| `""` | Molpro template for the correction potential. |
 |`vrc_tst_scan_deviation` | `100.0` | RMSD value to prevent too sudden reorientation along scanned bond. | 
