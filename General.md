@@ -1,3 +1,4 @@
+[Back to Input](https://github.com/zadorlab/KinBot/wiki/Input-and-Keywords)
 | parameter  | default  | description  |
 |---|---|---|
 | `title`  | N/A  |  Title of the KinBot run. Required. |
