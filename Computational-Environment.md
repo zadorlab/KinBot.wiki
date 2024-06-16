@@ -16,6 +16,8 @@
 |`lpad_file`| `my_launchpad.yaml`| Only when using Fireworks. File with the necessary configuration to access the MongoDB server to manage FireWorks tasks. See examples below.|
 |`fworker_file`| `my_fworker.yaml`| Only when using Fireworks. File with the necessary configuration to set up a worker carrying out the FireWorks tasks. See examples below.|
 
+While KinBot is fully restartable, some parameters cannot be changed upon restart without compromising the calculations. These are marked with an asterisk (*). 
+
 For the queuing system it is often necessary to include system-specific commands in the job submission script. Importantly, when using KinBot in a conda environment, one also has to modify the script to allow the activation and deactivation on the given nodes. To have maximum flexibility, KinBot allows the user to define her or his own script, which overwrites the default. The default template in KinBot for PBS is the following:
 
 ```
