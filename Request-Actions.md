@@ -1,3 +1,5 @@
+[Back to Input](https://github.com/zadorlab/KinBot/wiki/Input-and-Keywords)
+
 | parameter  | default  | description  |
 |---|---|---|
 | `reaction_search`  | `1`  | `1`: search for reactions, `0`: do not. |
