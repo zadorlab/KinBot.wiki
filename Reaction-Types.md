@@ -1,3 +1,5 @@
+[Back to Input](https://github.com/zadorlab/KinBot/wiki/Input-and-Keywords)
+
 * `intra_H_migration`
         
         This is an RMG class.
