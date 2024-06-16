@@ -40,8 +40,6 @@ While KinBot is fully restartable, some parameters cannot be changed upon restar
 ## [Conformational Search](https://github.com/zadorlab/KinBot/wiki/Conformational-Search)
 
 ## [Variable reaction coordinate transition state theory (VRC-TST) calculations](https://github.com/zadorlab/KinBot/wiki/Variable-reaction-coordinate-transition-state-theory-(VRC%E2%80%90TST)-calculations).
-
-## [Reaction Types](https://github.com/zadorlab/KinBot/wiki/Reaction-Types)
         
 ## [Quantum Chemistry](https://github.com/zadorlab/KinBot/wiki/Quantum-Chemistry)
 
