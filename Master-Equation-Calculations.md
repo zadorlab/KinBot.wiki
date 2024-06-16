@@ -19,3 +19,5 @@
 | `sigma` | 0. | The sigma parameter from the Lennard-Jones potential in Angstrom. |MESS |
 | `collider` | `He` | The symbol for the collider, `He`, `N2`, `Ar`, `O2` or `H2O`. |MESS |
 |`mesmer_command`|mesmer|Command to run MESMER| MESMER |
+
+While KinBot is fully restartable, some parameters cannot be changed upon restart without compromising the calculations. These are marked with an asterisk (*). 
