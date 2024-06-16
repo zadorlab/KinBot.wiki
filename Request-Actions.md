@@ -23,3 +23,5 @@
 | `simultaneous_kinbot` | `5` | Maximum number of simultaneous kinbot runs during a full pes search.
 | `high_level` | `0` | `1`: run high-level (L2) optimizations and frequency calculations, `0`: the low-level (L1) results are used. |
 | `calc_aie` | `0` | `1`: run calculations of ionic counterparts to compute Adiabatic Ionization energies, `0`: Do not run them. |
+
+While KinBot is fully restartable, some parameters cannot be changed upon restart without compromising the calculations. These are marked with an asterisk (*). 
