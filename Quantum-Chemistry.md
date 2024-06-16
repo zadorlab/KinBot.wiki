@@ -37,6 +37,8 @@ If you want to add additional keywords to your calculations, you can type them a
 | `single_point_key` | `''` | String to parse when searching for the energy in output. User should always define. | Molpro |
 | `barrierless_saddle_single_point_key` | `''` | String to parse when searching for the energy in output for the L3 `barrierless_saddle` calculation. User should always define. | Molpro |
 
+While KinBot is fully restartable, some parameters cannot be changed upon restart without compromising the calculations. These are marked with an asterisk (*). 
+
 
 KinBot's internal Molpro template:
 ```
