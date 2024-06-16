@@ -1,3 +1,5 @@
+[Back to Input](https://github.com/zadorlab/KinBot/wiki/Input-and-Keywords)
+
 Note the three levels:
 * L1: level for exploration
 * L2 = high-level: level for good geometries and frequencies
