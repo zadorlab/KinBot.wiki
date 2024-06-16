@@ -1,3 +1,5 @@
+[Back to Input](https://github.com/zadorlab/KinBot/wiki/Input-and-Keywords)
+
 | parameter  | default  | description  |
 |---|---|---|
 |`queuing`|`pbs`| 'pbs' or 'slurm' or 'fireworks' or 'local'|
