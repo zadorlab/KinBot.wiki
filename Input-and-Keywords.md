@@ -34,12 +34,7 @@ This is an example input:
 ## Restart
 While KinBot is fully restartable, some parameters cannot be changed upon restart without compromising the calculations. These are marked with an asterisk (*). 
 
-## General Parameters
-
-| parameter  | default  | description  |
-|---|---|---|
-| `title`  | N/A  |  Title of the KinBot run. Required. |
-| `verbose`  | 0  | Print verbose information to the log file  |
+## [General](https://github.com/zadorlab/KinBot/wiki/General)
 
 ## [Reactant](https://github.com/zadorlab/KinBot/wiki/Reactant)
 
