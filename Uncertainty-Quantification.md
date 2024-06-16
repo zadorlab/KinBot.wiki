@@ -1,3 +1,5 @@
+[Back to Input](https://github.com/zadorlab/KinBot/wiki/Input-and-Keywords)
+
 | parameter  | default  | description  | use with... |
 |---|---|---|---|
 |`uq` |0 | Turns on (0)/ off (1) Uncertainty Analysis feature. |MESS |
