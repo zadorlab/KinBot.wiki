@@ -1,3 +1,5 @@
+[Back to Input](https://github.com/zadorlab/KinBot/wiki/Input-and-Keywords)
+
 | parameter  | default  | description  |
 |---|---|---|
 |`vrc_tst_scan`|`{}`|A dictionary describing the rections to be considered for VRC-TST. The keys are the chemids of the wells for which scans to be made, and the value is a list. Each element of the list is the name of the reaction. E.g., `"vrc_tst_scan": {"1022904475485954882032": ["1022904475485954882032_hom_sci_3_14", "1022904475485954882032_hom_sci_5_6"]}`.
