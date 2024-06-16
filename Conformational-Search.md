@@ -1,3 +1,5 @@
+[Back to Input](https://github.com/zadorlab/KinBot/wiki/Input-and-Keywords)
+
 | parameter  | default  | description  |
 |---|---|---|
 | `conformer_search` | `0` | `1`: perform conformational search, `0`: do not. |
