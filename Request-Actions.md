@@ -16,7 +16,9 @@
 | `specific_reaction`  | `0`  |  Search for specific reaction in which user defined bonds are broken or formed based on the 'break_bonds' and 'form_bonds' parameters below. Feature is in testing/development. |
 | `break_bonds`  | `[]`  | Bond between atoms listed will be broken. (ex: `[2,5]` breaks the bond between atoms 2 and 5.) Atom numbering begins at index 0. |
 | `form_bonds`  | `[]`  | Bond between atoms listed will be formed. (ex: `[3,4]` forms the bond between atoms 3 and 4.) Atom numbering begins at index 0.
-| `barrier_threshold`  | `100.0`  | Maximum electronic energy (i.e., no ZPE is included) in kcal mol<sup>-1</sup> above which barriers are neglected and the search for products is terminated. |
+| `barrier_threshold`  | `none`  | Maximum electronic energy (i.e., no ZPE is included) in kcal mol<sup>-1</sup> at L1 above which barriers are neglected and the search for products is terminated. One of `barrier_threshold` or `barrier_threshold_L2` needs to be set.|
+| `barrier_threshold_L2`  | `none`  | Maximum electronic energy (i.e., no ZPE is included) in kcal mol<sup>-1</sup> at L2 above which barriers are neglected and the search for products is terminated. One of `barrier_threshold` or `barrier_threshold_L2` needs to be set.|
+|`barrier_threshold_add` | 10. | Additional threshold allowance for L1 relative to L2 when `barrier_threshold_L2` is set to avoid excluding channels due to L1 uncertainties.| 
 | `hom_sci_threshold_add`  | `5.0`  | Additional energy over `barrier_threshold` specific to barrierless reactions. |
 | `scan_step` | `30` | Number of scan points for reaction families where no geometry template is given but rather the TS is searched for via scanning the energy as a function of the bond length of two atoms.
 | `pes` * | `0` | `0`: search only for the reactions of the starting well, `1`: explore the full multiwell PES.
