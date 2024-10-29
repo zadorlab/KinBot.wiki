@@ -17,7 +17,7 @@ If you want to add additional keywords to your calculations, you can type them a
 | `basis` | `"6-31G"` | Low-level (L1) basis set for reaction and conformational searches. | all | 
 | `barrierless_saddle_method` | `"b3lyp"` |  Low-level (L1) method for the `barrierless_saddle` family reaction and conformational searches. | all |
 | `barrierless_saddle_basis` | `"6-31G"` | Low-level (L1) basis set for the `barrierless_saddle` family reaction and conformational searches. | all | 
-| `calcall_ts` | `0` | `1`: Use CalcAll in the final optimization of saddle points at the L1 level. It is quite crucial in certain cases to use this setting. `0`: do not |
+| `calcall_ts` | `1` | `1`: Use CalcAll in the final optimization of saddle points at the L1 level. It is quite crucial in certain cases to use this setting. `0`: do not |
 | `high_level_method` | `"M062X"` |  High-level (L2) method for energy and frequency calculations. | all | 
 | `high_level_basis` | `"6-311++G(d,p)"` | High-level (L2) basis set for energy and frequency calculations. | all | 
 | `barrierless_saddle_method_high` | `"b3lyp"` |  High-level (L2) basis set for energy and frequency calculations for the `barrierless_saddle` family. | all |
