@@ -10,7 +10,6 @@
 |`vrc_tst_scan_molpro_key` | `[]`| The list of keys to read the Molpro results. |
 | `vrc_tst_scan_molpro_tpl`| `""` | Molpro template for the correction potential. |
 |`vrc_tst_scan_deviation` | `100.0` | RMSD value to prevent too sudden reorientation along scanned bond. |
-            # Max angle deviation allowed
 |`vts_ang_dev`| `10` | Maximum change (in degree) in inter-fragment angles and dihedrals across two points along the 1D correction.|
 |`rotdPy_inputs`| None | Creates the RotdPy inputs for barrierless reactions. The argument must be a dictionary. Key: Chemid of the KinBot well. Value: List containing two strings. The first string is the name of a reaction instance (or TS name), while the second is the name of the bimolecular product (as found in the KinBot summary file). |
 | `rotdPy_mem` | `300` | Amount (Mb) of memory to use in rotdPy for each job during the sampling.|
