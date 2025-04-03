@@ -2,7 +2,8 @@
 
 | parameter  | default  | description  |
 |---|---|---|
-|`vrc_tst_scan`|`{}`|A dictionary describing the rections to be considered for VRC-TST. The keys are the chemids of the wells for which scans to be made, and the value is a list. Each element of the list is the name of the reaction. E.g., `"vrc_tst_scan": {"1022904475485954882032": ["1022904475485954882032_hom_sci_3_14", "1022904475485954882032_hom_sci_5_6"]}`.
+|`vrc_tst_scan`|`{}`|A dictionary describing the rections to be considered for VRC-TST. The keys are the chemids of the wells for which scans to be made, and the value is a list. Each element of the list is the name of the reaction. E.g., `"vrc_tst_scan": {"1022904475485954882032": ["1022904475485954882032_hom_sci_3_14", "1022904475485954882032_hom_sci_5_6"]}`. Triggers the automatic calculation of a 1D correction.
+|`vrc_tst_noscan`|`{}`|Same as `vrc_tst_scan` except that it does not trigger the calculation of a 1D correction. Only optimize fragments at the sampling level and calculate the asymptotic energy before creating a rotdPy input.
 |`vrc_tst_scan_method`| `"ub3lyp"` | Level of theory for optimizing the separated fragments and the geometries along the scan coordinate.|
 |`vrc_tst_scan_basis`| `"6-31+G(d)"` | Basis set for optimizing the separated fragments and the geometries along the scan coordinate.|
 |`vrc_tst_active_space`|`"minimal"` | Active space for CAS calculation, can be `"minimal"`, '"automatic"' or the user can provide a list of two values, the number of active electrons and orbitals, respectively.|
