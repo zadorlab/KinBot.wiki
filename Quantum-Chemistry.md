@@ -24,7 +24,7 @@ If you want to add additional keywords to your calculations, you can type them a
 | `barrierless_saddle_basis_high` | `"6-31G"` | High-level (L2) basis set for energy and frequency calculations for the `barrierless_saddle` family. | all | 
 | `integral` | `''` |  Integral grid, only used for the high-level (L2) calculations. | Gaussian |
 | `opt` | `''` |  Convergence threshold in L2 calculations, as in `Opt=VeryTight`. | Gaussian |
-| `irc_maxsteps` | `30` | Maximum number of steps in IRC calculations. | all |
+| `irc_maxpoints` | `30` | Maximum number of steps in IRC calculations. | all |
 | `irc_stepsize` | `20` | Step size in IRC calculations in units of 0.01 Bohr. | all |
 | `L3_calc`| 0 | Turn on or off the generation of L3 input files and the reading of the L3 output files.| |
 | `single_point_qc` | molpro | Code to use for single-point (L3) energies.
