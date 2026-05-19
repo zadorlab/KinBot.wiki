@@ -68,9 +68,7 @@ print('OK')
 ```
 
 Optionally:
-* One of these master equation solvers to calculate rate coefficients
-  * [MESS](http://tcg.cse.anl.gov/papr/codes/mess.html)
-  * [MESMER](https://sourceforge.net/projects/mesmer/)
+* [MESS](http://tcg.cse.anl.gov/papr/codes/mess.html) master equation solver to calculate rate coefficients
 * [PESViewer](https://github.com/rubenvdvijver/PESViewer) to visualize the PES
 * [Pybel](https://openbabel.org/docs/dev/UseTheLibrary/Python_Pybel.html), a Python wrapper of OpenBabel
 * [RDKit including Python bindings](https://www.rdkit.org/docs/Overview.html)
