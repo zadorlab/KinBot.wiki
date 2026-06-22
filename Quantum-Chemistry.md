@@ -27,6 +27,7 @@ If you want to add additional keywords to your calculations, you can type them a
 | `guessmix` | `0` | `1`: use `Guess=(Mix,Always)` in Gaussian to break spatial symmetry. | Gaussian |
 | `irc_maxpoints` | `30` | Maximum number of steps in IRC calculations. | all |
 | `irc_stepsize` | `20` | Step size in IRC calculations in units of 0.01 Bohr. | all |
+| `irc_maxcycle` | `999` | Maximum number of iterations to converge each point along the IRC path (`IRC(MaxCycle=n)`). | Gaussian |
 | `use_sella` | `false` | Use the [Sella](https://github.com/zadorlab/sella) optimizer. Automatically enabled for `orca` and `fc`. | all |
 | `sella_kwargs` | `{}` | Dictionary of keyword arguments passed to Sella, e.g. `{"internal": true}`. `internal` and `gamma` are set automatically when needed. | `use_sella`, `orca`, `fc` |
 | `sella_fmax` | `0.005` | Maximum force (eV/Å) for Sella convergence. | `use_sella`, `orca`, `fc` |
