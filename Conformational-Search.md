@@ -3,6 +3,7 @@
 | parameter  | default  | description  |
 |---|---|---|
 | `conformer_search` | `0` | `1`: perform conformational search, `0`: do not. |
+| `allow_l2_without_conf` | `0` | Expert option. `high_level` normally requires `conformer_search` to be `1`, so that L2 refines the lowest conformer rather than an arbitrary one. Set to `1` to lift that requirement, for instance when L1 was carried out elsewhere, with another code or level of theory, and KinBot is only asked to run L2 on the supplied geometries. The L2 energies are then those of whichever conformer is given, and are not guaranteed to belong to the lowest one. A warning is written to the log file whenever this is used. |
 | `conf_grid` * | `3` | The angular grid for dihedrals in the conformational search, angle = 360 / grid. |
 | `semi_emp_conformer_search` | `0` | Whether to carry out a semiempirical optimization prior to L1. |
 | `rotor_scan` | `0` | `1`: perform 1D hindered rotor scans, `0`: do not. |
