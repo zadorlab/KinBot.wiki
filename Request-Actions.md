@@ -8,11 +8,8 @@
 | `skip_families` | `["none"]` | List of reaction families to skip during a kinbot run. |
 | `skip_chemids` | `["none"]` | List of chemids to skip KinBot runs of during PES calculations. If 'none' is put in the list then all of the chemids generated during a PES calculation for KinBot runs will be submitted. Skipped chemids should be entered as strings, e.g., `["842282702691721350181", "842282832261801180571"]`. |
 | `keep_chemids` | `["none"]` | List of chemids to keep and run KinBot for during PES calculations. If 'none' is put in the list then all of the chemids generated during a PES calculation for KinBot runs will be submitted. The selected chemids should be entered as strings, e.g., `["842282702691721350181", "842282832261801180571"]`. This mode of calculations is meaningful and useful when an L1 PES is completed, but it is desired to run further calculations on a subset of these wells only. |
-| `variational`  | `0`  |  Whether to perform variational calculations for the homolytic scissions. |
-| `barrierless_saddle`  | `{}`  |  Only break specific bonds in the homolytic search. This is a dictionary written as `{chemid1: [[atom1, atom2], [atom3, atom4], ...], [chemid2: [..]]}` |
-| `barrierless_saddle_start` * | `2.0`  |  Starting distance for barrierless_saddle search. |
-| `barrierless_saddle_step` * | `0.2`  |  Step size for barrierless_saddle search. |
-| `homolytic_bonds`  | `{}`  |  For species `sp` include homolytic scission between atoms `a` and `b` (zero-indexed), the syntax is `{"chemid of sp": [[a, b]]}`. Several species and several bonds per species can be included. |
+| `homolytic_bonds`  | `{}`  | Restrict the `hom_sci` family to given bonds: `{"<chemid of sp>": [[a, b], [c, d]]}` breaks only the a–b and c–d bonds (zero-indexed atoms) of species `sp`; several species may be listed. Without it, every single bond is considered. Note that the chemids and atom numbers are only known once the species has been characterized, e.g. on a restart. |
+| `skip_reactions` | `["none"]` | List of reaction names (as in `summary_<chemid>.out`, e.g. `"…_intra_H_migration_4_5"`) to leave out of a run; useful once the search is done. |
 | `specific_reaction`  | `0`  |  Search for specific reaction in which user defined bonds are broken or formed based on the 'break_bonds' and 'form_bonds' parameters below. Feature is in testing/development. |
 | `break_bonds`  | `[]`  | Bond between atoms listed will be broken. (ex: `[2,5]` breaks the bond between atoms 2 and 5.) Atom numbering begins at index 0. |
 | `form_bonds`  | `[]`  | Bond between atoms listed will be formed. (ex: `[3,4]` forms the bond between atoms 3 and 4.) Atom numbering begins at index 0.

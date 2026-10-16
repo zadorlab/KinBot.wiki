@@ -337,10 +337,16 @@
         |   |
         X - X ==> X=X  + H2 
 
-* `barrierless_saddle`
+* `hom_sci`
 
         This is not an RMG class.
 
-        R - R ==> R + R
+        R - R ==> R* + *R
 
-        Attempts to find a saddle point for a nominally barrierless reaction.
+        Homolytic scission of every bond that is not part of a ring (the two
+        bonded atoms are anything, including H). There is no saddle point: the
+        products are optimized and MESS treats the channel with phase-space
+        theory (`Barrierless` with `PhaseSpaceTheory`). `homolytic_bonds`
+        restricts the search to given bonds; `hom_sci_threshold_add` raises the
+        barrier threshold for these channels; `vdW_detection` decides whether a
+        product complex is kept.
