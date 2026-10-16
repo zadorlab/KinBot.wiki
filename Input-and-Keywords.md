@@ -29,11 +29,13 @@ This is an example input:
 ```
 
 ## Restart
-While KinBot is fully restartable, some parameters cannot be changed upon restart without compromising the calculations. These are marked with an asterisk (*). 
+While KinBot is fully restartable, some parameters cannot be changed upon restart without compromising the calculations. These are marked with an asterisk (*). See [Restarting KinBot or pes](https://github.com/zadorlab/KinBot/wiki/Restarting-KinBot-or-pes) for what may change between runs.
 
 ## [General](https://github.com/zadorlab/KinBot/wiki/General)
 
 ## [Reactant](https://github.com/zadorlab/KinBot/wiki/Reactant)
+
+## [Stereochemistry](https://github.com/zadorlab/KinBot/wiki/Stereochemistry)
 
 ## [Request Actions](https://github.com/zadorlab/KinBot/wiki/Request-Actions)
 

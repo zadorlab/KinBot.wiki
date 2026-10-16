@@ -1,49 +1,16 @@
 # KinBot file structure
 
-KinBot contains 4 files in the root directory and 5 sub-directories
+The `kinbot/` package, grouped by role:
 
-Root:
-kinbot/
-* __init__.py Empty file, necessary for python to recognize the directory as a part of the project
-  * bfgs.py BFGS algorithm used to optimize a geometry with one or more updated coordinates
-  * bond_combinations.py Files to enumerate all possible bond forming and bond breaking steps (not operational yet)
-  * cheminfo.py Methods to link the KinBot species representation to the cheminformatics packages RDKit and OpenBabel.
-  * conformers.py Methods to generate and run conformer searches for cyclic and open-chain molecules and transition states
-  * constants.py List of constants necessary for KinBot
-  * find_motif.py Algorithm to find a structural motif in a species
-  * frequencies.py Algorithm to get the frequencies from a full hessian matrix by projecting out translation, external rotation and internal rotation.
-  * geometry.py List of methods to calculate key values based on a geometry and to perform geometry transformations
-  * hindered_rotors.py Methods to generate the geometries along a scan and run them.
-  * homolytic_scissions.py Method to search for all homolytic bond scission products of a species
-  * irc.py Methods to run the Intrinsic Reaction Coordinate calculations starting from a transition state and to identify the products and verify the connectivity to the original well
-  * kb.py General script to run KinBot (only one well, see pes.py for a full PES search)
-  * license_message.py License message that is printed when running KinBot and in the output and log files
-  * mesmer.py Methods to build MESMER input files and automatically run them
-  * mess.py Methods to build MESS input files and automatically run them
-  * modify_geom.py Method to update a geometry based on a list of coordinates that need to change
-  * molpro.py Method to build MolPro input files
-  * optimize.py Collection of methods to, starting from a geometry (either a well or saddle point), goes through the list of conformer searches, high-level optimizations and hindered rotor calculations
-  * parameters.py Parameters and options of the KinBot calculations
-  * pes.py General script to run a full PES search
-  * postprocess.py Scripts to postprocess KinBot and write the appropriate output files and figures
-  * qc.py Methods to couple KinBot to quantum chemistry software packages through ASE
-  * reac_family.py Generic method for a reaction family
-  * reac_*.py There is a separate file per reaction family (replacing the asterisk with the family name) which contains the necessary data and recipe for the reaction family
-  * reaction_finder.py Methods to find the candidate reactions of a species
-  * reaction_generator.py Methods to go through each candidate reaction, generate a transition state structure, optimize that structure, do IRC calculations and optimize the products
-  * stationary_pt.py Class for a stationary point on the PES, holding all the data of that stationary point, and providing algorithm to analyze the stationary point (find cycles, calculate aID’s, etc.)
-  * symmetry.py Algorithm to calculate the external and internal symmetry numbers and numbers of optical isomers
-  * thread_kinbot.py Algorithm to thread many KinBot runs, used by the pes.py script.
-  * zmatrix.py Algorithms to convert a geometry in cartesian coordinates to a zmatrix representation and vice versa
-* tpl/ This directory contains the templates for KinBot, these are simple text files that are read by KinBot and converted to useful files by formatting them appropriately.
-* tests/ This directory contains a collection of tests for KinBot
-*  examples/
-  * gvl_reactions/ Directory with input files for an example of the exploration of the reactions for gamma valerolactone
-  * pentyl_pes/ Directory with input files for an example of the full exploration of a PES for the n-pentyl radical
-  * propanol_homolytic_scissions/ Directory with input files for an example of the search for all homolytic scission reactions in propanol
-  * propanol_radical_ME/ Directory with input files for an example of the full exploration of a well, including conformation searches, high-level optimizations and hindered rotor calculations, of which the results are collected in an input file for MESS. The rate coefficients are subsequently calculated with MESS.
-* docs/ This directory contains the manual of KinBot
-* __init__.py to Empty file, necessary for python to recognize the directory as a part of the project
-* LICENSE License message
-* README.md README file for KinBot
-* setup.py Setup file used to build and install KinBot
+* **Drivers**: `kb.py` (one well), `pes.py` (full PES, threads several `kb` runs), `thread_kinbot.py`.
+* **Species and stereochemistry**: `stationary_pt.py` (the stationary-point class: geometry, bonds, chemid, resonance structures), `cheminfo.py` (RDKit/OpenBabel interface, SMILES embedding), `stereo_identity.py`, `species_routing.py` and `stereo_routing.py` (stereochemical identities, configured names, reuse checks), `axial_stereo.py` (cumulene handedness), `molecular_symmetry.py` and `symmetry.py` (atom mappings, external and internal symmetry numbers).
+* **Reaction search**: `reaction_finder.py` and `reaction_finder_bimol.py` (candidate reactions by family), `reactions/` (one `reac_<family>.py` per reaction family with its constraint recipe), `reac_family.py` and `reac_General.py` (the step-wise constrained TS search), `reaction_generator.py` (runs each candidate: TS search, IRC, products), `irc.py`, `reaction_path.py` and `stereochemistry.py` (stereochemical pathway bookkeeping), `find_motif.py`, `modify_geom.py`, `zmatrix.py`, `geometry.py`.
+* **Calculations**: `qc.py` (job writing, submission and result reading through ASE), `profiled_qc.py` and `theory.py` (per-level theory profiles), `fairchem_utils.py`, `ase_modules/` (KinBot's own ASE calculators), `tpl/` (job and MESS templates), `conformers.py`, `hindered_rotors.py`, `optimize.py` (conformers → L2 → rotors for one stationary point), `frequencies.py` (projected frequencies), `calculation.py` and `conformer_records.py` (result records), `molpro.py` and `orca.py` (L3 inputs), `reader_*.py`.
+* **Statistical models**: `mess.py`, `mess_execution.py`, `mess_networks.py`, `mess_mirrors.py`, `mess_racemates.py`, `optical.py`, `optical_harmonic.py`, `conformer_counting.py`, `counting_contract.py`, `thermochemistry.py`, `product_complex.py`, `uncertaintyAnalysis.py`.
+* **VRC-TST**: `vrc_tst_scan.py`, `vrc_tst_surfaces.py`, `fragments.py`, `pp_settings.py`, `pp_tables.py`.
+* **Bookkeeping**: `parameters.py` (all input options and their defaults), `run_format.py` (calculation-format record), `rdkit_config.py`, `config_log.py`, `utils.py`, `constants.py`, `exceptions.py`, `postprocess.py` (summary files and PESViewer input).
+
+Other directories:
+* `tests/` the test suite (`pytest tests`).
+* `examples/` input files for: `gvl_reactions` (reactions of gamma-valerolactone), `pentyl_pes` (full PES of the n-pentyl radical), `propanol_homolytic_scissions`, `propanol_radical_ME` (one well with conformers, L2 and rotors, followed by MESS), `stereochemical_h_transfer` (diastereotopic H transfers compared with an achiral control).
+* `LICENSE`, `README.md`, `RELEASE_NOTES.md`, `pyproject.toml`.
