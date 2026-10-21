@@ -1,5 +1,3 @@
-[Back to Input](https://github.com/zadorlab/KinBot/wiki/Input-and-Keywords)
-
 # Stereochemistry
 
 Since the October 2026 development version (to become 3.0) KinBot keeps stereoisomers apart. Every species has, besides its connectivity-based `chemid`,
@@ -47,7 +45,7 @@ check the `SymmetryFactor` comments in the MESS input when comparing with older 
 Different stereochemical pathways (e.g. attack from the two faces of a double bond, migration to diastereotopic
 hydrogens) are kept as separate reactions and separate TSs; MESS adds them with a `Union`. A product that changes its
 stereochemistry or connectivity during its first optimization is named after the optimized structure
-(see [Output](https://github.com/zadorlab/KinBot/wiki/Output)). Species belonging to disconnected
+(see [Output](Output)). Species belonging to disconnected
 networks, e.g. an R- and an S-reactant linked only through a common achiral product, get separate MESS inputs.
 
 ## Limits

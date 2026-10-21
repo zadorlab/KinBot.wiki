@@ -1,5 +1,3 @@
-[Back to Input](https://github.com/zadorlab/KinBot/wiki/Input-and-Keywords)
-
 | parameter  | default  | description  | use with... |
 |---|---|---|---|
 |`uq` |0 | Turns the Uncertainty Analysis feature off (0)/ on (1). |MESS |
@@ -16,10 +14,5 @@
 |`enrelfact_uq`|1.2|Multiplicative uncertainty factor of the energy relaxation preexponential factor.|MESS|
 |`enrelpow_uq`|1.2|Multiplicative uncertainty factor of the energy relaxation power.|MESS|
 |`pstsymm_uq`|2.0|Multiplicative uncertainty factor of the phase space theory symmetry number.|MESS|
-|`barrierless_rxn`|0|Whether or not you want to include barrierless channels in your MESS input file|MESS|
-|`barrierless_template`|''|Name of the barrierless template file, which holds the barrierless block needed for MESS. See the `barrierless_mess.tpl` file in the `tpl` directory.|MESS|
-|`barrierless_prod_template`|''|Name of the barrierless product template file, which holds the barrierless product block needed for MESS. See the `barrierless_prod_mess.tpl` file in the `tpl` directory.|MESS|
-|`barrierless_energy`|0.|Energy of the barrierless step of the reaction.|MESS|
-|`barrierless_states_file`|''|Name of the barrierless states file, which holds the state information for the barrierless step. See the `mc_flux.out` file in the `tpl` directory.|MESS|
 
-While KinBot is fully restartable, some parameters cannot be changed upon restart without compromising the calculations. These are marked with an asterisk (*). 
+Parameters marked with an asterisk (*) must not change when a run is restarted, see [Restarting](Restarting-KinBot-or-pes).

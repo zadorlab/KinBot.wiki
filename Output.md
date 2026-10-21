@@ -6,11 +6,11 @@ A file called summary_{chemid}.out is written which is a summary of the reaction
 
 ## Calculation names
 
-Jobs are named after the species: `<name>_well` for a well, `conf/<name>_<i>` for its conformers, `hir/<name>_hir_<rotor>_<angle>` for rotor scans, `<name>_<family>_<atoms>` for a TS search and `…_IRC_F`/`_IRC_R` for its IRC. `<name>` is the `chemid`, with a `-s<16 hex>` suffix for species with fixed stereochemistry (see [Stereochemistry](https://github.com/zadorlab/KinBot/wiki/Stereochemistry)). A newly found product is first optimized as `<initial name>_product`; the result is then saved under the name of the *optimized* structure, `<optimized name>_well`, because the connectivity or stereochemistry can change during that optimization. L2 results carry `_high`, L0 conformers `_semi_emp_`. With Sella the optimizer log is `<job>_sella.log`; `conf/<name>_low.<ext>` is a copy of the output of the selected lowest conformer.
+Jobs are named after the species: `<name>_well` for a well, `conf/<name>_<i>` for its conformers, `hir/<name>_hir_<rotor>_<angle>` for rotor scans, `<name>_<family>_<atoms>` for a TS search and `…_IRC_F`/`_IRC_R` for its IRC. `<name>` is the `chemid`, with a `-s<16 hex>` suffix for species with fixed stereochemistry (see [Stereochemistry](Stereochemistry)). A newly found product is first optimized as `<initial name>_product`; the result is then saved under the name of the *optimized* structure, `<optimized name>_well`, because the connectivity or stereochemistry can change during that optimization. L2 results carry `_high`, L0 conformers `_semi_emp_`. With Sella the optimizer log is `<job>_sella.log`; `conf/<name>_low.<ext>` is a copy of the output of the selected lowest conformer.
 
 ## Database and bookkeeping files
 
-`kinbot.db` (an ASE database) holds every result: geometry, energy, ZPE, frequencies and, where available, the Hessian; rows named `stereochemistry/<job>` are not results but the input reference checked before a saved result is reused. `.kinbot_run.json` records the calculation format and the RDKit version; `.kinbot_theory_jobs.json` the theory profiles and each job's level (see [Restarting](https://github.com/zadorlab/KinBot/wiki/Restarting-KinBot-or-pes)).
+`kinbot.db` (an ASE database) holds every result: geometry, energy, ZPE, frequencies and, where available, the Hessian; rows named `stereochemistry/<job>` are not results but the input reference checked before a saved result is reused. `.kinbot_run.json` records the calculation format and the RDKit version; `.kinbot_theory_jobs.json` the theory profiles and each job's level (see [Restarting](Restarting-KinBot-or-pes)).
 
 ## Master equation files
 

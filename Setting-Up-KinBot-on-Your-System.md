@@ -25,7 +25,7 @@ FairChem is an optional extra: `pip install kinbot[fc]`.
 | [Gaussian](http://gaussian.com/) | `"gauss"` | Tested with G09 and G16. `formchk` must be available on the head node. `use_sella: 1` runs Gaussian through the Sella optimizer. |
 | [Q-Chem](https://www.q-chem.com/) | `"qchem"` | |
 | [ORCA](https://orcaforum.kofo.mpg.de/) | `"orca"` | Free for academic use. Sella optimizer is used automatically. |
-| [FairChem](https://github.com/facebookresearch/fairchem) MLIP | `"fc"` | Machine-learned potential (UMA models). See setup instructions below. Usable at any level; combine with a DFT code through [theory profiles](https://github.com/zadorlab/KinBot/wiki/Quantum-Chemistry). |
+| [FairChem](https://github.com/facebookresearch/fairchem) MLIP | `"fc"` | Machine-learned potential (UMA models). See setup instructions below. Usable at any level; combine with a DFT code through [theory profiles](Quantum-Chemistry). |
 
 ### Setting up FairChem (UMA models)
 
@@ -84,4 +84,4 @@ KinBot can be installed via `pip` or `conda`.
 > **Note**
 >  KinBot requires Python >= 3.11.
 
-In order to run KinBot, please provide the path of a valid batch file for your SLURM/PBS scheduler via the `queue_template` keyword. The details of this and other keywoords can be consulted [here](https://github.com/zadorlab/KinBot/wiki/Input-and-Keywords#computational-environment).
+In order to run KinBot, please provide the path of a valid batch file for your SLURM/PBS scheduler via the `queue_template` keyword. The details of this and other keywords can be consulted [here](Computational-Environment).

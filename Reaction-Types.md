@@ -1,5 +1,3 @@
-[Back to Input](https://github.com/zadorlab/KinBot/wiki/Input-and-Keywords)
-
 * `intra_H_migration`
         
         This is an RMG class.
@@ -101,7 +99,6 @@
 
         *R~~~~~~~~R=R ==> R~~~~~~~~R*-R
                           |___________|
-
 
 * `Intra_RH_Add_Exocyclic_R`
 
@@ -332,7 +329,6 @@
 
         This is not an RMG class.
 
-
         H   H
         |   |
         X - X ==> X=X  + H2 
@@ -348,5 +344,5 @@
         products are optimized and MESS treats the channel with phase-space
         theory (`Barrierless` with `PhaseSpaceTheory`). `homolytic_bonds`
         restricts the search to given bonds; `hom_sci_threshold_add` raises the
-        barrier threshold for these channels; `vdW_detection` decides whether a
-        product complex is kept.
+        barrier threshold for these channels. No product complex is searched
+        for these channels.

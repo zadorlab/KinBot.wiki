@@ -20,4 +20,4 @@ The utilities of KinBot include
 * projected frequency and hindered rotor calculations, and 
 * the automatic determination of the rotational symmetry numbers. 
 
-Input files for popular RRKM master equation codes are automatically built, enabling an automated workflow all the way to the calculation of pressure and temperature dependent rate coefficients.  
+Input files for popular RRKM master equation codes are automatically built, enabling an automated workflow all the way to the calculation of pressure and temperature dependent rate coefficients.

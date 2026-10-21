@@ -1,5 +1,3 @@
-[Back to Input](https://github.com/zadorlab/KinBot/wiki/Input-and-Keywords)
-
 Note the three levels:
 * L1: level for exploration
 * L2 = high-level: level for good geometries and frequencies
@@ -41,7 +39,7 @@ If you want to add additional keywords to your calculations, you can type them a
 | `single_point_qc` | `"molpro"` | Code to use for single-point (L3) energies. | |
 | `single_point_template` | `''` | If not specified, the default template is used. The user can specify a path to a modified file. An example is shown below this table. | all |
 | `single_point_command` | `''` | Command line string to run Molpro. User should always define this parameter if running single point calculations. If -n option for Molpro is used, the value (i.e. -n 4) should match the single_point_ppn value defined below. | Molpro |
-| `single_point_key` | `''` | String to parse when searching for the energy in output. User should always define. | Molpro |
+| `single_point_key` | `"mytza"` | String to parse when searching for the energy in output. User should always define. | Molpro |
 
 ## Independent L0, L1 and L2 methods (theory profiles)
 
@@ -82,6 +80,19 @@ with only the calculator set. Example (`uma-s` is the small model, `uma-m` the l
   "conformer_search": 1, "l0_conformer_search": 1, "high_level": 1
 }
 ```
+
+The keywords that select the profiles:
+
+| parameter | default | description |
+|---|---|---|
+| `l0_profile`, `l1_profile`, `l2_profile` | `{}` | Profile of each level, with the fields in the table above. |
+| `l0`, `l1`, `l2` | `''` | Shorthand for a profile with only the calculator set, e.g. `"l1": "fc"`. |
+| `l0_qc` | `qc` | Instead of a full `l0_profile`: calculator for the L0 conformer search (`"gaussian"`, `"qchem"`, `"orca"`, `"fairchem"` or an alias). |
+| `l0_basis` | `''` | Basis set of the L0 method. |
+| `l0_qc_command` | `qc_command` if `l0_qc` is the same code, otherwise `''` | Executable for the L0 jobs. |
+| `l0_calc_kwargs` | `calc_kwargs` if `l0_qc` is the same code, otherwise `{}` | Extra calculator keywords for the L0 jobs. |
+| `profiled_theory` | `0` | `1`: use the profile machinery (and its restart records) even when no profile is given. Any profile key, including the `l0_*` keywords above, switches it on. |
+| `profiled_l1_reuse_only` | `0` | `1`: continue a profiled run without submitting new L1 jobs (see *Restarts* below). |
 
 Notes:
 * L0 does not control the TS search. For Gaussian the constrained steps always use AM1 (Q-Chem: B3LYP/STO-3G)
@@ -151,10 +162,7 @@ hf_hub_download(repo_id='facebook/UMA', filename='uma-s-1p2.pt', local_dir='/pat
 }
 ```
 
-While KinBot is fully restartable, some parameters cannot be changed upon restart without compromising the calculations. These are marked with an asterisk (*). 
-
-
-KinBot's internal Molpro template:
+Parameters marked with an asterisk (*) must not change when a run is restarted, see [Restarting](Restarting-KinBot-or-pes).KinBot's internal Molpro template:
 ```
 ***,{name}
 memory,1600,M

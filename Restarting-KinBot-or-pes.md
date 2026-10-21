@@ -10,7 +10,7 @@ A few rules make this safe.
   KinBot version (or without the record) cannot be resumed: start them in a fresh directory, keeping the old
   results with their old version. Save the environment (e.g. a conda export) with each project.
 * `.kinbot_theory_jobs.json` exists when theory profiles are used; it records the methods and the level of
-  every job (see [Quantum Chemistry](https://github.com/zadorlab/KinBot/wiki/Quantum-Chemistry)).
+  every job (see [Quantum Chemistry](Quantum-Chemistry)).
 * `conf/<name>_low.<ext>` marks a finished conformer search, which is then not repeated.
 * A job's `done` stamp is only accepted once its result row is in `kinbot.db`; after a queued job leaves the
   queue KinBot waits up to 60 s for its complete result before reporting a failure.
